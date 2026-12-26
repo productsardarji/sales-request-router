@@ -1,0 +1,27 @@
+{
+ "request_id": "TRY-1",
+ "asks": [
+  {
+   "ask": "Copperline wants 15% off to sign this month",
+   "kind": "pricing",
+   "owner": "Ana G.",
+   "priority": "high",
+   "answer_within_business_hours": 4,
+   "account": "Copperline Transit",
+   "needs_account": false,
+   "draft_for_owner": "yes",
+   "repeat_of": null
+  },
+  {
+   "ask": "their IT needs our SOC 2 report before Friday",
+   "kind": "security",
+   "owner": "Lena Q.",
+   "priority": "high",
+   "answer_within_business_hours": 12,
+   "account": "Copperline Transit",
+   "needs_account": false,
+   "draft_for_owner": "no",
+   "repeat_of": null
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+model,input_per_mtok,output_per_mtok,cache_read_per_mtok,note
+claude-opus-5-6,4.00,20.00,0.20,"List prices as published in Dec 2026, USD. Check current pricing before relying on the cost numbers."

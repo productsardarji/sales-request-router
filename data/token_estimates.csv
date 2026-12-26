@@ -1,0 +1,3 @@
+step,input_tokens,cached_input_tokens,output_tokens,note
+sort,700,0,120,"System prompt plus a typical message; one call per request (Assumption)"
+draft,350,3300,220,"Ask plus the knowledge base, which is cached after the first call; one call per ask that has an article (Assumption)"

@@ -1,0 +1,4 @@
+setting,value,meaning
+ask_min_score,2,"v2: a part of a message becomes its own ask only if its best category scores at least this"
+close_window_days,21,"High priority when the open deal is in Proposal or Negotiation and closes within this many days"
+dedupe_hours,24,"Same rep, same account, same kind of ask within this many hours counts as a repeat"

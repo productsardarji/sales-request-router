@@ -1,0 +1,13 @@
+category,segment,region,queue
+technical,Enterprise,*,se_enterprise
+technical,Mid-market,East,se_east
+technical,Mid-market,Central,se_central
+technical,Mid-market,West,se_west
+demo,Enterprise,*,se_enterprise
+demo,Mid-market,East,se_east
+demo,Mid-market,Central,se_central
+demo,Mid-market,West,se_west
+pricing,*,*,deal_desk
+deal_desk,*,*,deal_desk
+security,*,*,security
+other,*,*,sales_ops

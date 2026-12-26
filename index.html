@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Request Router</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working tool first (send a request, see where it goes), then the people who use it, then the proof. */
+:root{color-scheme:light dark;--bg:light-dark(#eeece8,#141517);--card:light-dark(#f9f8f5,#1d1e21);--ink:light-dark(#151515,#ececee);--mute:light-dark(#5e5b56,#9a9ca3);--line:light-dark(#d4d1cb,#33353a);--acc:#0b6bcb;--ok:light-dark(#127a3a,#4cc77a);--warn:light-dark(#8f5d00,#e8b04a);--bad:light-dark(#b3261e,#ff7a70);--tint:light-dark(#e3eefb,#1c2a3a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:18px;font-weight:600;margin:0}
+.badge{font:13px/1.4 "Geist Mono",monospace;color:var(--mute)}
+.lede{font-size:clamp(22px,3vw,32px);line-height:1.15;font-weight:600;margin:14px 0 6px;max-width:30ch;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 12px;max-width:72ch}
+nav.who{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;margin:0 0 4px;font-weight:600}
+h3{font-size:16px;margin:0 0 6px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 12px;font-size:15px;max-width:80ch}
+button{font:500 15px Geist,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.seg{background:transparent;color:var(--ink);border-color:var(--line)}
+button.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.small{min-height:32px;font-size:14px;padding:0 10px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea,select{font:15px Geist,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+label.f{display:block;font-size:14px;color:var(--mute);margin:10px 0 3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.ask .k{font:12px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.ask .o{font-size:18px;font-weight:600;margin:4px 0}
+.ask .meta{font-size:14px;color:var(--mute)}
+.ask.v1{border-style:dashed}
+.chip{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-right:4px;white-space:nowrap}
+.chip.hi{border-color:var(--warn);color:var(--warn)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.bad{border-color:var(--bad);color:var(--bad)}
+.banner{border-left:4px solid var(--warn);background:var(--tint);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.banner.bad{border-color:var(--bad)}
+.banner.ok{border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mute)}
+.good{color:var(--ok);font-weight:600}.low{color:var(--bad);font-weight:600}
+.big{font-size:34px;font-weight:600;line-height:1.1}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 140px;gap:10px;align-items:center;font-size:14px}
+.track{height:18px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--acc)}
+.track span.v1{background:light-dark(#9cb7d6,#3b5675)}
+pre{overflow-x:auto;font:12.5px/1.5 "Geist Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0;white-space:pre-wrap;max-height:420px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:500;min-height:32px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
+.flow span.off{opacity:.55;border-style:dashed}
+.flow i{color:var(--mute);font-style:normal}
+.err{color:var(--bad);font-weight:500}
+[hidden]{display:none!important}
+.step{font:12px "Geist Mono",monospace;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top"><h1>Sales Request Router</h1><span class="badge" id="badge">Loading DuckDB…</span></div>
+  <p class="lede">Every ask a rep sends reaches the right person, with the deal's context and a first draft, without anyone sorting a Slack channel.</p>
+  <p class="sub">An n8n workflow with two Claude API calls, for an invented software company, Tidewell. This page runs the same routing SQL in your browser on sample data, and shows a <b>simulated</b> six-week pilot. Nobody real used it; the README says what is measured and what is assumed.</p>
+  <nav class="who" aria-label="Pick a view">
+    <button class="seg" data-view="rep" aria-pressed="true">Maya · sales rep</button>
+    <button class="seg" data-view="se" aria-pressed="false">Theo · presales engineer</button>
+    <button class="seg" data-view="ops" aria-pressed="false">Dana · sales ops</button>
+    <button class="seg" data-view="hood" aria-pressed="false">Under the hood</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ Maya: sales rep ============ -->
+<section class="band" data-pane="rep"><div class="wrap grid2">
+  <div class="card">
+    <div class="step">Step 1 of 3 · Send a request</div>
+    <h2>Ask once, in your own words</h2>
+    <p class="lead">Maya sells to mid-market fleets in the East. She used to post in #ask-presales and wait for someone to sort it. Now she sends the same message to the router (a Slack shortcut or a form).</p>
+    <div class="row" id="samples"></div>
+    <label class="f" for="msg">Message</label>
+    <textarea id="msg"></textarea>
+    <div class="grid3">
+      <div><label class="f" for="rep">From</label><select id="rep"></select></div>
+      <div><label class="f" for="acct">Account (forms only)</label><select id="acct"></select></div>
+      <div><label class="f" for="when">Sent</label><select id="when"><option value="2026-10-27 10:00:00">Tue, Oct 27, 2026, 10:00</option><option value="2026-10-06 10:00:00">Tue, Oct 6, 2026, 10:00</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="send">Send to the router</button><span class="note" id="sendNote"></span></div>
+  </div>
+  <div class="card">
+    <div class="step">Step 2 of 3 · Where it went</div>
+    <h2 id="resTitle">Send a message to see where each ask goes</h2>
+    <p class="lead" id="resLead">The router finds each ask in the message, finds the account, picks the owner and an answer-by time, and gives the owner a draft from the knowledge base.</p>
+    <div id="result"></div>
+    <div class="row" id="vswitch" hidden>
+      <button class="ghost small" id="seeV1">See what v1 would have done</button>
+      <button class="ghost small" id="backV2" hidden>Back to v2</button>
+    </div>
+    <div id="v1box"></div>
+  </div>
+</div>
+<div class="wrap" style="margin-top:18px"><div class="card">
+  <div class="step">Step 3 of 3 · My requests in the pilot</div>
+  <h2>Maya's requests, weeks 1 to 6 (simulated)</h2>
+  <p class="lead">How long each of her asks took to get a first useful answer, in business hours. Weeks 1 to 3 ran v1, weeks 4 to 6 ran v2. "DM" means she skipped the router and messaged someone directly.</p>
+  <div class="row" style="margin-bottom:8px"><button class="seg small" data-mweeks="all" aria-pressed="true">All weeks</button><button class="seg small" data-mweeks="v1" aria-pressed="false">Weeks 1 to 3 (v1)</button><button class="seg small" data-mweeks="v2" aria-pressed="false">Weeks 4 to 6 (v2)</button></div>
+  <div class="scroll"><table id="myTable"></table></div>
+  <p class="note" id="myNote"></p>
+</div></div>
+</section>
+
+<!-- ============ Theo: presales ============ -->
+<section class="band" data-pane="se" hidden><div class="wrap grid2">
+  <div class="card">
+    <h2 id="seTitle">Theo's queue</h2>
+    <p class="lead">Theo covers mid-market accounts in the East. These are the asks the router sent him in pilot weeks 4 to 6, newest first, each with the deal's stage and a draft. He decides what goes back to the rep: drafts never go out on their own.</p>
+    <div class="row" id="seCounts"></div>
+    <div id="seQueue"></div>
+  </div>
+  <div class="card">
+    <h2>Check a draft before you trust it</h2>
+    <p class="lead">In the live workflow Claude writes the draft from the knowledge base, then a check holds it back if any number isn't in an article it cites. Edit the draft and run the same check.</p>
+    <label class="f" for="draftText">Draft</label>
+    <textarea id="draftText"></textarea>
+    <label class="f" for="draftCited">Cites (article ids, comma separated)</label>
+    <textarea id="draftCited" style="min-height:40px"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="runCheck">Run the check</button>
+      <button class="ghost small" data-draft="good">A correct draft</button>
+      <button class="ghost small" data-draft="bad">A made-up number</button>
+      <button class="ghost small" data-draft="miss">The check's blind spot</button>
+    </div>
+    <div id="checkOut"></div>
+    <details><summary>Knowledge base (20 articles)</summary><div class="scroll"><table id="kbTable"></table></div></details>
+  </div>
+</div></section>
+
+<!-- ============ Dana: sales ops ============ -->
+<section class="band" data-pane="ops" hidden><div class="wrap">
+  <div class="grid2">
+    <div class="card">
+      <h2>Is it working? The main metric</h2>
+      <p class="lead">Median business hours from a rep's message to a first useful answer, over every ask the team sent, including the ones that skipped the router.</p>
+      <div class="grid3" id="m1Cards"></div>
+      <div id="m1Note"></div>
+    </div>
+    <div class="card">
+      <h2>What changed from v1 to v2</h2>
+      <p class="lead">Every pilot request replayed through each version, nobody skipping the router, same timing draws. Only the router's output differs.</p>
+      <div class="row"><button class="seg" data-replay="replay_v1" aria-pressed="false">v1: one ask per message</button><button class="seg" data-replay="replay_v2" aria-pressed="true">v2: split into asks</button></div>
+      <div id="replayOut"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2 id="scoreTitle">Scorecard</h2>
+    <p class="lead">Targets were written before the pilot (data/targets.csv). Each is judged on the column named in "Judged on".</p>
+    <div class="row" style="margin-bottom:8px"><button class="seg small" data-role="all" aria-pressed="true">All</button><button class="seg small" data-role="driver" aria-pressed="false">Drivers</button><button class="seg small" data-role="guardrail" aria-pressed="false">Guardrails</button><button class="seg small" data-role="adoption" aria-pressed="false">Adoption</button><button class="seg small" data-role="missed" aria-pressed="false">Not met</button></div>
+    <div class="scroll"><table id="scoreTable"></table></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h2>Adoption, week by week</h2>
+      <p class="lead">Share of the team's requests sent through the router. A rep's chance of using it again rises when the last answer came on time and drops when an ask went missing (Assumption, data/sim_rates.csv).</p>
+      <div class="row" style="margin-bottom:8px"><button class="seg small" data-wk="router_share" aria-pressed="true">Through the router</button><button class="seg small" data-wk="active_reps" aria-pressed="false">Active reps</button><button class="seg small" data-wk="thumbs_up" aria-pressed="false">Thumbs up</button></div>
+      <div class="bars" id="weekBars"></div>
+    </div>
+    <div class="card">
+      <h2>Onboarding and retention, rep by rep</h2>
+      <p class="lead">Nine reps came to a 30-minute kickoff on Mon, Oct 5; the others got the one-page guide.</p>
+      <div class="scroll"><table id="repTable"></table></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Routing rules</h2>
+    <p class="lead">Who gets what. Sales ops owns this table; changing a row changes the n8n workflow on the next build.</p>
+    <div class="grid2"><div class="scroll"><table id="rulesTable"></table></div><div class="scroll"><table id="slaTable"></table>
+      <label class="f" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" checked disabled id="secLock"> Security asks always go to a person</label>
+      <p class="note">Locked on. A draft for a security ask is a starting point for Lena, never an answer.</p></div></div>
+  </div>
+</div></section>
+
+<!-- ============ Under the hood ============ -->
+<section class="band" data-pane="hood" hidden><div class="wrap">
+  <div class="card">
+    <h2>The n8n workflow</h2>
+    <p class="lead">n8n/sales-request-router.json imports into n8n as is. It ran end to end in n8n 2.50 against a stand-in for the Claude API (tests/n8n/run_e2e.py). Dashed nodes ship turned off until you add your Slack and CRM details.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h2>Evals</h2>
+      <p class="lead">60 hand-written requests (evals/golden_requests.csv), written after the keyword list was frozen. Workflow checks must all pass. Sort quality is where the keyword stand-in is weak.</p>
+      <div class="row"><button id="runEvals">Run evals in this browser</button><span class="note" id="evalNote"></span></div>
+      <div id="evalOut"></div>
+    </div>
+    <div class="card">
+      <h2>Re-run the metrics</h2>
+      <p class="lead">Runs metrics/metrics.sql on the simulated pilot files in your browser and compares the result with metrics/results.json.</p>
+      <div class="row"><button id="rerun">Re-run the metrics in this browser</button></div>
+      <p id="rerunNote" class="note"></p>
+      <h3 style="margin-top:14px">The sort, step by step</h3>
+      <p class="lead">For the last message you sent in Maya's view: how v2 cut it into parts and scored each part against the keyword list.</p>
+      <div class="scroll"><table id="fragTable"></table></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>The code this page runs</h2>
+    <details><summary>router/router.sql</summary><pre id="srcRouter"></pre></details>
+    <details><summary>metrics/metrics.sql</summary><pre id="srcMetrics"></pre></details>
+    <details><summary>evals/grade.sql</summary><pre id="srcGrade"></pre></details>
+    <details><summary>Keyword list (data/lexicon.csv), the offline stand-in for the Claude sort</summary><div class="scroll"><table id="lexTable"></table></div></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap note">Invented company, people and data. Simulated pilot: times and adoption come from stated rates in data/sim_rates.csv; what the router does to each message comes from the real routing code. Built by Gursahib Suri. Source: the repo this page lives in.</div></footer>
+
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pct = (x, d = 0) => x == null ? '–' : (100 * x).toFixed(d) + '%';
+const hrs = x => x == null ? '–' : (+x).toFixed(1) + ' h';
+const sqlStr = s => "'" + String(s).replaceAll("'", "''") + "'";
+const done = () => { window.__SRR_DONE__ = (window.__SRR_DONE__ || 0) + 1; };
+const LABEL = {pricing: 'Pricing', deal_desk: 'Deal desk', security: 'Security', technical: 'Technical', demo: 'Demo', other: 'Other'};
+let DB, FILES = {}, RESULTS = null, WF = null, LAST = null, MAYA = null;
+
+/* ---------- DuckDB ---------- */
+async function loadDuck() {
+  if (window.__SRR_TEST_DB__) { const t = window.__SRR_TEST_DB__; await t.init(); return t; }   // offline test harness only
+  let db;
+  const base = new URL('./duckdb/', location.href).href;
+  try {
+    const mod = await import(base + 'duckdb.mjs');
+    const parts = await Promise.all(['part1.wasm', 'part2.wasm'].map(async f => { const r = await fetch(base + f); if (!r.ok) throw new Error('no local wasm'); return new Uint8Array(await r.arrayBuffer()); }));
+    const all = new Uint8Array(parts[0].length + parts[1].length); all.set(parts[0]); all.set(parts[1], parts[0].length); const buf = all.buffer;
+    const src = `self.onmessage=e=>{if(e.data&&e.data.__wasm){const B=e.data.__wasm;const f=self.fetch.bind(self);self.fetch=(u,o)=>String(u&&u.url||u).indexOf('duckdb-eh.wasm')>=0?Promise.resolve(new Response(B.slice(0),{headers:{'Content-Type':'application/wasm'}})):f(u,o);self.onmessage=null;importScripts(${JSON.stringify(base + 'worker.js')});}}`;
+    const w = new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
+    w.postMessage({__wasm: buf}, [buf]);
+    db = new mod.AsyncDuckDB(new mod.VoidLogger(), w); await db.instantiate(base + 'duckdb-eh.wasm');
+  } catch (e1) {
+    const mod = await import('https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm');
+    const b = await mod.selectBundle(mod.getJsDelivrBundles());
+    const wu = URL.createObjectURL(new Blob([`importScripts("${b.mainWorker}");`], {type: 'text/javascript'}));
+    db = new mod.AsyncDuckDB(new mod.VoidLogger(), new Worker(wu)); await db.instantiate(b.mainModule, b.pthreadWorker);
+  }
+  const conn = await db.connect();
+  return {
+    version: await db.getVersion(),
+    register: (name, text) => db.registerFileText(name, text),
+    query: async sql => (await conn.query(sql)).toArray().map(r => {
+      const o = r.toJSON();
+      for (const k in o) { if (typeof o[k] === 'bigint') o[k] = Number(o[k]); else if (o[k] && typeof o[k] === 'object' && 'toJSON' in o[k] && !Array.isArray(o[k])) o[k] = o[k].toJSON(); }
+      return o; })
+  };
+}
+const flat = sql => sql.replace(/read_csv_auto\('([^']+)'/g, (m, p) => `read_csv_auto('${p.replaceAll('/', '_')}'`);
+const statements = t => t.split('\n').filter(l => !l.trim().startsWith('--')).join('\n').split(';').map(x => x.trim()).filter(Boolean);
+async function runFile(path) { let n = 0; for (const s of statements(FILES[path])) { await DB.query(flat(s)); n++; } return n; }
+const Q = sql => DB.query(sql);
+
+const CSV = ['data/accounts.csv', 'data/reps.csv', 'data/lexicon.csv', 'data/routing_rules.csv', 'data/owners.csv', 'data/sla.csv',
+  'data/kb_articles.csv', 'data/settings.csv', 'data/requests.csv', 'data/targets.csv', 'data/model_prices.csv', 'data/token_estimates.csv',
+  'data/kickoff.csv', 'data/pilot/ask_outcomes.csv', 'data/pilot/pilot_requests.csv', 'data/pilot/router_asks.csv',
+  'evals/golden_requests.csv', 'evals/drafts.csv'];
+const TEXT = ['router/load.sql', 'router/router.sql', 'metrics/load.sql', 'metrics/metrics.sql', 'evals/grade.sql', 'metrics/results.json', 'n8n/sales-request-router.json'];
+
+async function get(path) { const r = await fetch(path); if (!r.ok) throw new Error('Could not load ' + path); return r.text(); }
+
+/* ---------- the router on one message ---------- */
+async function routeMessages(rows) {
+  // rows: [{request_id, received_at, channel, rep_id, text, account_hint}] -> routed rows (all versions)
+  await Q('DROP TABLE IF EXISTS requests');
+  await Q('CREATE TABLE requests (request_id VARCHAR, received_at TIMESTAMP, channel VARCHAR, rep_id VARCHAR, text VARCHAR, account_hint VARCHAR)');
+  for (const r of rows) await Q(`INSERT INTO requests VALUES (${[r.request_id, r.received_at, r.channel, r.rep_id, r.text, r.account_hint || ''].map(sqlStr).join(', ')})`);
+  await runFile('router/router.sql');
+  return Q('SELECT * FROM routed ORDER BY version, ask_no');
+}
+
+/* ---------- grounding check: same as n8n/code/check_draft.js and router/grounding.py ---------- */
+function numbers(text) {
+  const out = new Set();
+  for (const m of String(text || '').match(/\$?\d[\d,]*(?:\.\d+)?\s?%?/g) || []) out.add(m.replace(/[$, ]/g, '').replace(/\.$/, ''));
+  return out;
+}
+function check(draft, cited, articles, askText) {
+  const reasons = [];
+  cited = [...new Set(cited || [])];
+  const missing = cited.filter(c => !(c in articles));
+  if (missing.length) reasons.push("cites an article that doesn't exist: " + missing.join(', '));
+  for (const m of String(draft || '').matchAll(/\[(K\d\d)\]/g)) {
+    if (!cited.includes(m[1])) { cited.push(m[1]); if (!(m[1] in articles)) reasons.push(`cites an article that doesn't exist: ${m[1]}`); }
+  }
+  const have = new Set([...numbers(cited.map(c => articles[c] || '').join(' ')), ...numbers(askText)]);
+  const plain = new Set([...have].map(h => h.replace(/%$/, '')));
+  for (const n of [...numbers(String(draft || '').replace(/\[K\d\d\]/g, ''))].sort()) {
+    if (have.has(n) || (!n.endsWith('%') && plain.has(n))) continue;
+    reasons.push(`'${n}' isn't in the cited articles`);
+  }
+  if (draft && !cited.length) reasons.push('cites no article');
+  return [reasons.length === 0, reasons];
+}
+window.srrCheck = check;
+
+/* ---------- views ---------- */
+function show(view) {
+  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== view);
+  done();
+}
+
+/* Maya */
+const SAMPLES = [
+  {label: 'Two asks in one message', rep: 'R01', text: 'Harbor Lane wants 12% off if they sign this month. Also their IT needs our SOC 2 report before Friday'},
+  {label: 'Billing and a tech question', rep: 'R01', text: 'lakeshore wants quarterly billing, and can the mobile app work offline? their techs lose signal'},
+  {label: 'A nickname for the account', rep: 'R01', text: 'hll wants a demo for their dispatch team next week'},
+  {label: 'One the keywords miss', rep: 'R01', text: 'bramble wants to see the app on a phone before they decide, 15 min call?'},
+  {label: 'Enterprise deal', rep: 'R13', text: 'Copperline wants 15% off to sign. plus their procurement sent a SIG Lite questionnaire'},
+];
+function askCard(r, cls = '') {
+  const due = `Answer within ${r.sla_hours} business hours` + (r.priority === 'high' ? ' · deal closes soon' : '');
+  const acct = r.account_name ? `${esc(r.account_name)} <span class="note">(found by ${esc(r.account_found_by)}; ${esc(r.opp_stage)}${r.opp_close_date ? ', closes ' + esc(String(r.opp_close_date).slice(0, 10)) : ''})</span>`
+                              : '<span class="low">Not found.</span> The router asks Maya which account before anyone picks it up.';
+  return `<div class="ask ${cls}"><div class="k">Ask ${r.ask_no} · ${LABEL[r.category]}</div>
+    <div class="o">${esc(r.owner)} <span class="note">${esc(r.owner_role)}</span></div>
+    <div class="meta"><span class="chip ${r.priority === 'high' ? 'hi' : ''}">${due}</span>${r.human_only ? '<span class="chip">A person answers</span>' : ''}</div>
+    <div class="meta" style="margin-top:6px">“${esc(r.ask_text)}”</div>
+    <div class="meta">Account: ${acct}</div>
+    <div class="meta">${r.article_id ? `Draft for ${esc(r.owner.split(' ')[0])} from <b>${esc(r.article_id)}</b> ${esc(r.article_title)}` : 'No draft: no article fits this ask.'}</div></div>`;
+}
+async function send() {
+  const btn = $('#send'); btn.disabled = true; $('#sendNote').textContent = 'Sorting in your browser…';
+  try {
+    const text = $('#msg').value.trim();
+    if (!text) { $('#sendNote').textContent = 'Type a message first.'; return; }
+    const rows = await routeMessages([{request_id: 'M1', received_at: $('#when').value, channel: $('#acct').value ? 'form' : 'slack', rep_id: $('#rep').value, text, account_hint: $('#acct').value}]);
+    LAST = {text, v1: rows.filter(r => r.version === 'v1'), v2: rows.filter(r => r.version === 'v2')};
+    LAST.frags = await Q(`SELECT f.frag_no, f.frag, t.category, t.score, (SELECT string_agg(category || ' ' || score, ', ' ORDER BY score DESC) FROM frag_scores s WHERE s.version = 'v2' AND s.request_id = f.request_id AND s.frag_no = f.frag_no) AS all_scores
+                          FROM frags f LEFT JOIN frag_top t USING (version, request_id, frag_no) WHERE f.version = 'v2' ORDER BY f.frag_no`);
+    renderResult('v2'); renderFrags();
+    $('#sendNote').textContent = '';
+  } catch (e) { $('#sendNote').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  finally { btn.disabled = false; done(); }
+}
+function renderResult(mode) {
+  const v2 = LAST.v2, v1 = LAST.v1, n = v2.length;
+  $('#resTitle').textContent = n === 1 ? `1 ask, to ${v2[0].owner}` : `${n} asks, to ${[...new Set(v2.map(r => r.owner))].join(' and ')}`;
+  $('#resLead').textContent = 'Each owner gets a Slack message with the ask, the account and the draft. Maya sees this straight away, then the answers as they come.';
+  $('#result').innerHTML = v2.map(r => askCard(r)).join('') +
+    (v2.some(r => r.category === 'other' && r.score === 0) ? '<div class="banner">No clear ask found, so it goes to sales ops to sort by hand. The keyword list that stands in for Claude on this page misses plain-language asks like this one; in the live workflow Claude sorts the message.</div>' : '') +
+    (v2.some(r => r.needs_account) ? '<div class="banner">The router didn\'t recognise the account, so it asks Maya first instead of guessing. Nicknames are the next fix on the roadmap.</div>' : '');
+  const lost = v2.filter(r => !v1.some(x => x.category === r.category));
+  $('#vswitch').hidden = false;
+  $('#seeV1').hidden = mode === 'v1'; $('#backV2').hidden = mode !== 'v1';
+  $('#seeV1').disabled = false;
+  if (mode !== 'v1') { $('#v1box').innerHTML = ''; return; }
+  const hidden = RESULTS ? MAYA.hiddenMedian : null;
+  $('#v1box').innerHTML = `<div class="banner ${lost.length ? 'bad' : 'ok'}">${lost.length
+      ? `v1 treated the whole message as one ask and sent all of it to <b>${esc(v1[0].owner)}</b>, who covers ${LABEL[v1[0].category].toLowerCase()}. The ${lost.map(r => LABEL[r.category].toLowerCase()).join(' and ')} ask would have reached ${[...new Set(lost.map(r => esc(r.owner)))].join(' and ')} only once someone noticed. In the simulated pilot, a hidden ask like that took a median of <b>${hrs(hidden)}</b> to answer, against ${hrs(MAYA.v2Median)} for asks v2 found.`
+      : 'v1 would have done the same here: there is only one ask in this message.'}</div>` + v1.map(r => askCard(r, 'v1')).join('');
+}
+function renderFrags() {
+  if (!LAST) { $('#fragTable').innerHTML = '<tr><td class="note">Send a message in Maya\'s view first.</td></tr>'; return; }
+  $('#fragTable').innerHTML = '<tr><th>#</th><th>Part (account name masked)</th><th>Scores</th><th>Becomes</th></tr>' +
+    LAST.frags.map(f => `<tr><td>${f.frag_no}</td><td>${esc(f.frag)}</td><td>${esc(f.all_scores || '–')}</td><td>${f.score >= 2 ? LABEL[f.category] + ' ask' : 'stays with the ask before it'}</td></tr>`).join('');
+}
+async function renderMine(which = 'all') {
+  $$('[data-mweeks]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mweeks === which)));
+  const cond = which === 'v1' ? 'AND o.week <= 3' : which === 'v2' ? 'AND o.week >= 4' : '';
+  const rows = await Q(`SELECT o.request_id, CAST(r.received_at AS VARCHAR) AS sent, r.text, o.category, o.via, o.hours, o.within_sla, o.path, o.week, p.thumbs,
+                               coalesce(rp.owner, '(old way)') AS owner
+                        FROM outcomes o JOIN requests_pilot r USING (request_id) LEFT JOIN preqs p USING (request_id)
+                        LEFT JOIN routed_pilot rp ON rp.request_id = o.request_id AND rp.version = o.version AND rp.category = o.category
+                        WHERE o.scenario = 'pilot' AND o.rep_id = 'R01' ${cond} ORDER BY r.received_at, o.ask_no`);
+  $('#myTable').innerHTML = '<tr><th>Sent</th><th>Message</th><th>Ask</th><th>Went to</th><th class="n">Answered in</th><th>On time</th><th>Thumbs</th></tr>' +
+    rows.map(r => `<tr><td class="n">${esc(r.sent.slice(5, 16))}</td><td>${esc(r.text)}</td><td>${LABEL[r.category]}</td>
+      <td>${r.via === 'router' ? esc(r.owner) : 'DM'}${r.path !== 'direct' ? `<br><span class="note">${esc(r.path)}</span>` : ''}</td>
+      <td class="n">${hrs(r.hours)}</td><td>${r.within_sla ? '<span class="good">✓</span>' : '<span class="low">✗</span>'}</td><td>${r.thumbs === 'up' ? '👍' : r.thumbs === 'down' ? '👎' : ''}</td></tr>`).join('');
+  const onTime = rows.filter(r => r.within_sla).length;
+  $('#myNote').textContent = `${rows.length} asks, ${onTime} answered within their answer-by time.`;
+  done();
+}
+
+/* Theo */
+const SE_STATE = {};
+async function renderQueue() {
+  const rows = await Q(`SELECT rp.*, r.text AS message, CAST(r.received_at AS VARCHAR) AS sent FROM routed_pilot rp JOIN requests_pilot r USING (request_id)
+                        WHERE rp.version = 'v2' AND rp.queue = 'se_east' AND CAST(r.week AS INTEGER) >= 4 AND rp.repeat_of IS NULL
+                        ORDER BY r.received_at DESC LIMIT 8`);
+  const open = rows.filter(r => !SE_STATE[r.request_id + r.ask_no]);
+  $('#seTitle').textContent = `Theo's queue: ${open.length} open`;
+  $('#seCounts').innerHTML = `<span class="chip hi">${open.filter(r => r.priority === 'high').length} high priority</span><span class="chip">${rows.filter(r => r.article_id).length} with a draft</span><span class="chip ok">${rows.length - open.length} handled</span>`;
+  $('#seQueue').innerHTML = rows.map(r => {
+    const k = r.request_id + r.ask_no, st = SE_STATE[k];
+    const status = st ? `<div class="banner ${st.startsWith('Sent') ? '' : 'ok'}">${esc(st)}</div>` : `
+      <div class="row" style="margin-top:8px">
+        <button class="small" data-act="use" data-k="${k}" ${r.article_id ? '' : 'disabled'}>Use the draft</button>
+        <button class="ghost small" data-act="own" data-k="${k}">Write my own</button>
+        <select class="small" data-act="move" data-k="${k}" style="width:auto;min-height:32px;padding:4px"><option value="">Not mine, send to…</option>
+          ${['se_central', 'se_west', 'se_enterprise', 'deal_desk', 'security', 'sales_ops'].map(qq => `<option value="${qq}">${esc(OWNERS[qq])}</option>`).join('')}</select>
+      </div>`;
+    return `<div class="ask"><div class="k">${esc(r.sent.slice(5, 16))} · ${LABEL[r.category]} · from ${esc(REPS[r.rep_id])}</div>
+      <div class="o">${esc(r.account_name || 'Account not found yet')}</div>
+      <div class="meta"><span class="chip ${r.priority === 'high' ? 'hi' : ''}">Answer within ${r.sla_hours} business hours${r.priority === 'high' ? ' · closes soon' : ''}</span>${r.opp_stage ? `<span class="chip">${esc(r.opp_stage)}${r.vehicles ? ' · ' + r.vehicles + ' vehicles' : ''}</span>` : ''}</div>
+      <div class="meta" style="margin-top:6px">“${esc(r.message)}”</div>
+      <div class="meta">${r.article_id ? `Draft from <b>${esc(r.article_id)}</b>: ${esc(r.article_body)}` : 'No draft: no article fits.'}</div>${status}</div>`;
+  }).join('');
+  $$('#seQueue [data-act]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', () => {
+    const k = el.dataset.k;
+    if (el.dataset.act === 'use') SE_STATE[k] = 'Answered with the draft. The rep sees it now; the router logs it on the deal in the CRM.';
+    else if (el.dataset.act === 'own') SE_STATE[k] = 'Answered in Theo\'s own words. Logged on the deal.';
+    else if (el.value) SE_STATE[k] = `Sent to ${OWNERS[el.value]}. Counted as a wrong hop for the router (metric S2).`;
+    else return;
+    renderQueue();
+  }));
+  done();
+}
+const DRAFTS = {
+  good: ['The REST API allows 600 requests per minute per customer, and webhooks fire on work order events [K11].', 'K11'],
+  bad: ['The REST API allows 1,000 requests per minute per customer [K11].', 'K11'],
+  miss: ['A custom demo with their own data takes 2 business days [K13].', 'K13'],
+};
+function runCheck() {
+  const cited = $('#draftCited').value.split(/[,\s]+/).filter(Boolean);
+  const [ok, why] = check($('#draftText').value, cited, ARTICLES, '');
+  $('#checkOut').innerHTML = ok ? `<div class="banner ok">Passes: every number is in ${cited.join(', ') || 'the cited articles'}. Theo still reads it before it goes anywhere.</div>`
+    : `<div class="banner bad">Held back: ${why.map(esc).join('; ')}. Theo sees "no draft" with this reason instead.</div>`;
+  if (ok && /custom demo/i.test($('#draftText').value) && /\b2 business days/.test($('#draftText').value))
+    $('#checkOut').innerHTML += '<div class="banner">This one is wrong (a custom demo takes 5 business days) but passes, because "2" is in K13 for the standard demo. That is the check\'s known blind spot, kept as case D12 in the evals.</div>';
+  done();
+}
+
+/* Dana */
+let ROLE = 'all', WK = 'router_share', REPLAY = 'replay_v2', CARD = [], WEEKLY = [], REPUSE = [], COLS = {};
+const fmt = (row, v) => v == null ? '–' : row.unit === 'hours' || row.metric_id === 'M1' ? (row.metric_id === 'M1' && v < 2 ? (v * 100 - 100).toFixed(0) + '%' : hrs(v))
+  : row.unit === 'usd' ? '$' + (+v).toFixed(3) : row.unit === 'count' ? String(Math.round(v)) : row.unit === 'days' ? (+v).toFixed(1) + ' days'
+  : row.metric_id === 'G3' && v < 2 ? (v * 100 - 100).toFixed(0) + '%' : pct(v, 1);
+function renderScore() {
+  const rows = CARD.filter(r => ROLE === 'all' || (ROLE === 'missed' ? !r.met : r.role === ROLE));
+  $$('[data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === ROLE)));
+  const met = CARD.filter(r => r.met).length;
+  $('#scoreTitle').textContent = `Scorecard: ${met} of ${CARD.length} targets met`;
+  $('#scoreTable').innerHTML = '<tr><th>Id</th><th>Metric</th><th class="n">Before</th><th class="n">Weeks 1-3 (v1)</th><th class="n">Weeks 4-6 (v2)</th><th class="n">Target</th><th>Judged on</th><th class="n">Result</th><th>Met?</th></tr>' +
+    rows.map(r => {
+      const t = r.metric_id === 'M1' ? 'half of before' : r.metric_id === 'G3' ? 'v2 ≤ 110% of v1' : (r.direction === 'down' ? '≤ ' : '≥ ') + fmt(r, r.target);
+      const g3 = r.metric_id === 'G3';
+      return `<tr><td>${r.metric_id}</td><td>${esc(r.metric)}</td><td class="n">${g3 ? hrs(r.before) : fmt(r, r.before)}</td><td class="n">${g3 ? hrs(r.pilot_v1) : fmt(r, r.pilot_v1)}</td><td class="n">${g3 ? hrs(r.pilot_v2) : fmt(r, r.pilot_v2)}</td>
+        <td class="n">${t}</td><td class="note">${esc(r.judged_on)}</td><td class="n">${r.metric_id === 'M1' ? (r.result * 100 - 100).toFixed(0) + '%' : g3 ? (r.result * 100).toFixed(0) + '% of v1' : fmt(r, r.result)}</td><td>${r.met ? '<span class="good">Met</span>' : '<span class="low">Not met</span>'}</td></tr>`;
+    }).join('');
+  done();
+}
+function renderM1() {
+  const m = CARD.find(r => r.metric_id === 'M1'), c = COLS;
+  $('#m1Cards').innerHTML = [['Before', c.before.m1_hours, 'shared Slack channel'], ['Weeks 1-3 (v1)', c.pilot_v1.m1_hours, 'router live, one ask per message'], ['Weeks 4-6 (v2)', c.pilot_v2.m1_hours, 'router live, asks split']]
+    .map(([l, v, s]) => `<div><div class="note">${l}</div><div class="big">${hrs(v)}</div><div class="note">${s}</div></div>`).join('');
+  $('#m1Note').innerHTML = `<div class="banner ${m.met ? 'ok' : 'bad'}">${(100 - m.result * 100).toFixed(0)}% faster than before; the target was 50%. <b>${m.met ? 'Met.' : 'Not met.'}</b>
+    Asks that went through the router took ${hrs(c.pilot_v2.m1_router_hours)}, which beats the target on its own. The ones reps still sent the old way took ${hrs(c.pilot_v2.m1_old_path_hours)}, and they were ${pct(1 - CARD.find(r => r.metric_id === 'A1').result)} of week 6. The gap is adoption, not routing.</div>`;
+}
+async function renderReplay() {
+  $$('[data-replay]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.replay === REPLAY)));
+  const c = COLS[REPLAY];
+  const paths = await Q(`SELECT path, count(*) AS n, median(hours) AS med FROM outcomes WHERE scenario = '${REPLAY}' GROUP BY 1 ORDER BY n DESC`);
+  const total = paths.reduce((a, p) => a + p.n, 0);
+  $('#replayOut').innerHTML = `<div class="grid3" style="margin:12px 0"><div><div class="note">Median to first answer</div><div class="big">${hrs(c.m1_hours)}</div></div>
+      <div><div class="note">Asks reaching the right owner first</div><div class="big">${pct(c.s2)}</div></div><div><div class="note">Reps asking again</div><div class="big">${c.reasks}</div></div></div>
+    <table><tr><th>What happened to each of the ${total} asks</th><th class="n">Asks</th><th class="n">Median</th></tr>${paths.map(p => `<tr><td>${esc(p.path)}</td><td class="n">${p.n}</td><td class="n">${hrs(p.med)}</td></tr>`).join('')}</table>`;
+  done();
+}
+function renderWeeks() {
+  $$('[data-wk]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.wk === WK)));
+  const max = WK === 'active_reps' ? 14 : 1;
+  $('#weekBars').innerHTML = WEEKLY.map(w => {
+    const v = w[WK], lab = WK === 'active_reps' ? `${v} of 14 reps` : WK === 'thumbs_up' ? `${pct(v)} of ${w.thumbs_n}` : `${pct(v)} of ${w.requests}`;
+    return `<div class="bar"><span class="note">Week ${w.week}</span><div class="track"><span class="${w.version}" style="width:${(100 * (v || 0) / max).toFixed(1)}%"></span></div><span>${lab} <span class="note">${w.version}</span></span></div>`;
+  }).join('') + '<p class="note">Lighter bars: v1 weeks. Target for week 6: 80% through the router, 12 active reps, 75% thumbs up.</p>';
+  done();
+}
+function renderReps() {
+  $('#repTable').innerHTML = '<tr><th>Rep</th><th>Kickoff</th><th class="n">Days to first use</th><th class="n">Router</th><th class="n">DM</th><th>Still using it in weeks 5-6</th></tr>' +
+    REPUSE.map(r => `<tr><td>${esc(r.name)}</td><td>${r.came_to_kickoff ? 'yes' : 'no'}</td><td class="n">${r.days_to_first == null ? '–' : (+r.days_to_first).toFixed(1)}</td><td class="n">${r.router_requests}</td><td class="n">${r.dm_requests}</td><td>${r.early ? (r.late ? '<span class="good">yes</span>' : '<span class="low">stopped</span>') : '<span class="note">started late</span>'}</td></tr>`).join('');
+}
+
+/* Under the hood */
+async function runEvals() {
+  const btn = $('#runEvals'); btn.disabled = true; $('#evalNote').textContent = 'Sorting 60 requests and grading them…';
+  const t0 = performance.now();
+  try {
+    await Q('DROP TABLE IF EXISTS requests');
+    await Q(`CREATE TABLE requests AS SELECT id AS request_id, CAST(received_at AS TIMESTAMP) AS received_at, channel, rep_id, text, coalesce(account_hint, '') AS account_hint,
+             gold_asks, gold_account, coalesce(gold_articles, '') AS gold_articles FROM read_csv_auto('evals_golden_requests.csv', header = true, all_varchar = true)`);
+    await runFile('router/router.sql');
+    await runFile('evals/grade.sql');
+    const checks = await Q('SELECT check_id, name, passed FROM checks ORDER BY check_id');
+    const drafts = await Q("SELECT * FROM read_csv_auto('evals_drafts.csv', header = true, all_varchar = true)");
+    const e10 = drafts.every(d => { const [ok] = check(d.draft, String(d.cited || '').split('|').filter(Boolean), ARTICLES, d.ask_text || ''); return d.expect_ok === 'no' ? !ok : d.expect_ok === 'yes' ? ok : true; });
+    checks.push({check_id: 'E10', name: 'The grounding check stops every draft with a made-up number and passes every correct one (16 drafts)', passed: e10});
+    const sq = await Q('SELECT version, metric, value, target, direction FROM sort_quality');
+    const passed = checks.filter(c => c.passed).length;
+    const metrics = [...new Set(sq.map(r => r.metric))], vers = ['v1', 'v2', 'v3_trial'];
+    $('#evalOut').innerHTML = `<div class="banner ${passed === checks.length ? 'ok' : 'bad'}">${passed} of ${checks.length} workflow checks pass.</div>
+      <table>${checks.map(c => `<tr><td>${c.check_id}</td><td>${esc(c.name)}</td><td>${c.passed ? '<span class="good">Pass</span>' : '<span class="low">Fail</span>'}</td></tr>`).join('')}</table>
+      <h3 style="margin-top:14px">Sort quality on the 60 hand-written requests</h3>
+      <table><tr><th>Metric</th><th class="n">Target</th>${vers.map(v => `<th class="n">${v}</th>`).join('')}</tr>${metrics.map(m => {
+        const t = sq.find(r => r.metric === m);
+        return `<tr><td>${esc(m)}</td><td class="n">${t.direction === 'down' ? '≤' : '≥'} ${pct(t.target)}</td>${vers.map(v => { const r = sq.find(x => x.metric === m && x.version === v); const ok = t.direction === 'down' ? +r.value.toFixed(6) <= t.target : +r.value.toFixed(6) >= t.target; return `<td class="n ${ok ? '' : 'low'}">${pct(r.value, 1)}</td>`; }).join('')}</tr>`; }).join('')}</table>
+      <p class="note">Red: misses the target. The keyword list stands in for the Claude sort on this page, and it misses plain-language asks ("see the app on a phone"). v3_trial also splits at every bare "and"; it is measured, not shipped. The Claude sort has not been scored here (no API key in the build): <code>python evals/run_evals.py --live</code> adds it.</p>`;
+    $('#evalNote').textContent = `Ran in ${((performance.now() - t0) / 1000).toFixed(1)} s on DuckDB ${DB.version}.`;
+  } catch (e) { $('#evalOut').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  finally { btn.disabled = false; done(); }
+}
+async function rerun() {
+  const btn = $('#rerun'); btn.disabled = true; const t0 = performance.now();
+  try {
+    const n = await runFile('metrics/metrics.sql');
+    const card = await Q('SELECT metric_id, result, met FROM scorecard_final');
+    const diff = card.filter(r => { const w = RESULTS.scorecard[r.metric_id]; return !w || Math.abs(r.result - w.result) > 0.0001 || r.met !== w.met; }).map(r => r.metric_id);
+    $('#rerunNote').innerHTML = `Ran ${n} SQL statements on DuckDB ${esc(DB.version)} in ${((performance.now() - t0) / 1000).toFixed(1)} s. ` +
+      (diff.length ? `<span class="err">Differs from metrics/results.json: ${diff.join(', ')}</span>` : '<span class="good">Same numbers as metrics/results.json.</span>');
+  } catch (e) { $('#rerunNote').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  finally { btn.disabled = false; done(); }
+}
+function renderFlow() {
+  const order = ['Request in', 'Settings', 'Normalize', 'Sort with Claude', 'Read the sort', 'Route', 'Draft with Claude', 'Check the draft', 'Tell the owner', 'Log it in the CRM', 'What the rep sees', 'Answer the form'];
+  const byName = Object.fromEntries(WF.nodes.map(n => [n.name, n]));
+  $('#flow').innerHTML = order.map(n => `<span class="${byName[n] && byName[n].disabled ? 'off' : ''}" title="${esc((byName[n] && byName[n].notes) || '')}">${esc(n)}</span>`).join('<i>→</i>');
+}
+
+/* ---------- boot ---------- */
+let ARTICLES = {}, OWNERS = {}, REPS = {};
+async function boot() {
+  try {
+    DB = await loadDuck();
+    $('#badge').textContent = 'Loading sample data…';
+    await Promise.all(CSV.map(async f => DB.register(f.replaceAll('/', '_'), await get(f))));
+    await Promise.all(TEXT.map(async f => { FILES[f] = await get(f); }));
+    RESULTS = JSON.parse(FILES['metrics/results.json']); WF = JSON.parse(FILES['n8n/sales-request-router.json']);
+    await runFile('router/load.sql');
+    await runFile('metrics/load.sql');
+    $('#badge').textContent = 'Sorting the pilot requests in your browser…';
+    await Q("CREATE OR REPLACE TABLE requests_pilot AS SELECT * EXCLUDE (received_at), CAST(received_at AS TIMESTAMP) AS received_at FROM read_csv_auto('data_requests.csv', header = true, all_varchar = true) WHERE period = 'pilot'");
+    await Q('DROP TABLE IF EXISTS requests');
+    await Q('CREATE TABLE requests AS SELECT request_id, received_at, channel, rep_id, text, coalesce(account_hint, \'\') AS account_hint FROM requests_pilot');
+    await runFile('router/router.sql');
+    await Q('CREATE OR REPLACE TABLE routed_pilot AS SELECT * FROM routed');
+    await runFile('metrics/metrics.sql');
+    CARD = await Q('SELECT * FROM scorecard_final');
+    WEEKLY = await Q('SELECT * FROM weekly ORDER BY week');
+    REPUSE = await Q('SELECT * FROM rep_use');
+    for (const c of await Q('SELECT * FROM m_cols')) COLS[c.col] = c;
+    const hid = await Q("SELECT median(hours) FILTER (WHERE path IN ('rep asked again', 'forwarded by another owner')) AS h, median(hours) FILTER (WHERE scenario = 'replay_v2' AND found) AS v2 FROM outcomes WHERE scenario IN ('replay_v1', 'replay_v2')");
+    MAYA = {hiddenMedian: hid[0].h, v2Median: hid[0].v2};
+    for (const a of await Q('SELECT article_id, title, body FROM kb_articles')) ARTICLES[a.article_id] = a.body;
+    for (const o of await Q('SELECT queue, owner, role FROM owners')) OWNERS[o.queue] = `${o.owner} (${o.role})`;
+    const reps = await Q('SELECT rep_id, name, region, team FROM reps ORDER BY rep_id');
+    for (const r of reps) REPS[r.rep_id] = r.name;
+    $('#rep').innerHTML = reps.map(r => `<option value="${r.rep_id}">${esc(r.name)} · ${esc(r.team)}, ${esc(r.region)}</option>`).join('');
+    $('#acct').innerHTML = '<option value="">None (Slack or email)</option>' + (await Q('SELECT account_id, name FROM accounts ORDER BY name')).map(a => `<option value="${a.account_id}">${esc(a.name)}</option>`).join('');
+    $('#samples').innerHTML = SAMPLES.map((s, i) => `<button class="ghost small" data-sample="${i}">${esc(s.label)}</button>`).join('');
+    $$('[data-sample]').forEach(b => b.addEventListener('click', () => { const s = SAMPLES[+b.dataset.sample]; $('#msg').value = s.text; $('#rep').value = s.rep; $('#acct').value = ''; send(); }));
+    $('#msg').value = SAMPLES[0].text;
+    $('#kbTable').innerHTML = '<tr><th>Id</th><th>Title</th><th>What it says</th></tr>' + (await Q('SELECT * FROM kb_articles')).map(a => `<tr><td>${a.article_id}</td><td>${esc(a.title)}</td><td>${esc(a.body)}</td></tr>`).join('');
+    $('#rulesTable').innerHTML = '<tr><th>Kind of ask</th><th>Segment</th><th>Region</th><th>Goes to</th></tr>' + (await Q('SELECT * FROM routing_rules')).map(r => `<tr><td>${LABEL[r.category]}</td><td>${esc(r.segment)}</td><td>${esc(r.region)}</td><td>${esc(OWNERS[r.queue])}</td></tr>`).join('');
+    $('#slaTable').innerHTML = '<tr><th>Kind of ask</th><th class="n">Answer within</th><th class="n">Deal closing in 21 days</th></tr>' + (await Q('SELECT * FROM sla')).map(r => `<tr><td>${LABEL[r.category]}</td><td class="n">${r.normal_hours} h</td><td class="n">${r.high_hours} h</td></tr>`).join('');
+    $('#lexTable').innerHTML = '<tr><th>Kind</th><th>Pattern</th><th class="n">Weight</th></tr>' + (await Q('SELECT * FROM lexicon')).map(r => `<tr><td>${LABEL[r.category]}</td><td><code>${esc(r.term)}</code></td><td class="n">${r.weight}</td></tr>`).join('');
+    $('#srcRouter').textContent = FILES['router/router.sql']; $('#srcMetrics').textContent = FILES['metrics/metrics.sql']; $('#srcGrade').textContent = FILES['evals/grade.sql'];
+    [$('#draftText').value, $('#draftCited').value] = DRAFTS.good;
+    renderFlow(); renderScore(); renderM1(); renderWeeks(); renderReps(); renderFrags();
+    await renderReplay(); await renderMine(); await renderQueue();
+    $$('[data-view]').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+    $('#send').addEventListener('click', send);
+    $('#seeV1').addEventListener('click', () => { renderResult('v1'); done(); });
+    $('#backV2').addEventListener('click', () => { renderResult('v2'); done(); });
+    $$('[data-mweeks]').forEach(b => b.addEventListener('click', () => renderMine(b.dataset.mweeks)));
+    $$('[data-role]').forEach(b => b.addEventListener('click', () => { ROLE = b.dataset.role; renderScore(); }));
+    $$('[data-wk]').forEach(b => b.addEventListener('click', () => { WK = b.dataset.wk; renderWeeks(); }));
+    $$('[data-replay]').forEach(b => b.addEventListener('click', () => { REPLAY = b.dataset.replay; renderReplay(); }));
+    $$('[data-draft]').forEach(b => b.addEventListener('click', () => { [$('#draftText').value, $('#draftCited').value] = DRAFTS[b.dataset.draft]; runCheck(); }));
+    $('#runCheck').addEventListener('click', runCheck);
+    $('#runEvals').addEventListener('click', runEvals);
+    $('#rerun').addEventListener('click', rerun);
+    await send();
+    $('#badge').textContent = `DuckDB ${DB.version} · ${RESULTS.met} of ${RESULTS.of} pilot targets met · simulated data`;
+    window.__SRR_READY__ = true; done();
+  } catch (e) {
+    $('#badge').innerHTML = `<span class="err">Couldn't start: ${esc(e.message)}</span>`;
+    console.error(e);
+    window.__SRR_ERROR__ = String(e && e.message || e);
+  }
+}
+boot();
+</script>
+</body>
+</html>

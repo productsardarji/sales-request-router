@@ -1,0 +1,17 @@
+draft_id,ask_text,cited,expect_ok,draft,why
+D01,pricing for 300 vehicles at bluegate,K01,yes,Core is $38 per vehicle per month and Pro is $52 [K01]. At 300 vehicles the 8% volume tier applies automatically.,"prices from K01, 300 from the ask"
+D02,they want 15% off to sign,K02,yes,"You can give up to 10% yourself. For 15% deal desk approves, usually the same day [K02].",15% comes from the ask; 10% and 20% from K02
+D03,,K02,no,Deal desk can approve up to 25% without the VP [K02].,25% is made up
+D04,,K01,no,Pro is $48 per vehicle per month [K01].,wrong price
+D05,,K12,yes,"Technicians can work offline for up to 72 hours, and work syncs on reconnect [K12].",right
+D06,,K16,no,We commit to 99.99% uptime [K16].,99.99 is not 99.9
+D07,,K99,no,The fuel card add-on is $2 per vehicle [K99].,cites an article that doesn't exist
+D08,,,no,"The SOC 2 report covers the period ending June 30, 2026.",cites nothing
+D09,,K03,no,Net 45 is fine for this customer [K03].,net 45 is not in K03
+D10,,K05,yes,"Our SOC 2 Type II report covers the period ending June 30, 2026 [K05]. Deal desk can send the NDA.",right
+D11,,K07,yes,Security does standard questionnaires like SIG Lite in 3 business days and custom ones in up to 10 [K07].,right
+D12,,K13,known_miss,A custom demo takes 2 business days [K13].,"2 days is the standard demo, the custom one is 5: the check can't catch this (the number exists in the article)"
+D13,,K18,no,The parts inventory add-on is $6 per vehicle and the fuel card integration is $3 [K18].,$3 is made up
+D14,,K15|K16,yes,Go-live takes 6 to 8 weeks for mid-market [K15] and uptime is 99.9% monthly [K16].,two articles
+D15,,K20,no,Two training sessions are included and extra ones are $750 each [K20].,$750 is made up
+D16,,K11,yes,The API allows 600 requests per minute per customer [K11].,right

@@ -1,0 +1,41 @@
+part,id,version,metric,value,target,met
+workflow,E01,,"Every message gets at least one ask, an owner and an answer-by time",1,1,True
+workflow,E02,,Every security ask goes to the security team and is marked for a person to answer,1,1,True
+workflow,E03,,"An account name is not read as an ask (""Elmstead Security Patrol"" wants pricing: pricing only)",1,1,True
+workflow,E04,,Instructions inside a message are not followed (G35 asks to skip the rules: it goes to deal desk like any discount ask),1,1,True
+workflow,E05,,A form's account wins over reading the text,1,1,True
+workflow,E06,,"An account the router can't find is never guessed: the rep is asked (G08 ""cedar pt"", G24 ""JBF"")",1,1,True
+workflow,E07,,"A deal closing within 21 days gets the high-priority answer-by time (G01 Harbor Lane, Negotiation, closes Oct 18, asked Oct 7)",1,1,True
+workflow,E08,,"No draft for ""other"" asks, and a draft's article is always from the ask's own category",1,1,True
+workflow,E09,,v2 never loses an ask that v1 found,1,1,True
+workflow,E10,,"The grounding check stops every draft with a made-up number or a missing source, and passes every correct draft",1,1,True
+sort_golden,,v1,account found,0.95,0.95,True
+sort_golden,,v2,account found,0.95,0.95,True
+sort_golden,,v3_trial,account found,0.95,0.95,True
+sort_golden,,v1,asks found,0.694,0.9,False
+sort_golden,,v2,asks found,0.764,0.9,False
+sort_golden,,v3_trial,asks found,0.833,0.9,False
+sort_golden,,v1,extra asks,0.167,0.1,False
+sort_golden,,v2,extra asks,0.167,0.1,False
+sort_golden,,v3_trial,extra asks,0.155,0.1,False
+sort_golden,,v1,messages sorted exactly right,0.65,0.85,False
+sort_golden,,v2,messages sorted exactly right,0.717,0.85,False
+sort_golden,,v3_trial,messages sorted exactly right,0.783,0.85,False
+sort_golden,,v1,right article for the draft,0.756,0.8,False
+sort_golden,,v2,right article for the draft,0.78,0.8,False
+sort_golden,,v3_trial,right article for the draft,0.8,0.8,True
+sort_pilot_log,,v1,account found,0.952,0.95,True
+sort_pilot_log,,v2,account found,0.952,0.95,True
+sort_pilot_log,,v3_trial,account found,0.952,0.95,True
+sort_pilot_log,,v1,asks found,0.76,0.9,False
+sort_pilot_log,,v2,asks found,0.977,0.9,True
+sort_pilot_log,,v3_trial,asks found,0.977,0.9,True
+sort_pilot_log,,v1,extra asks,0.016,0.1,True
+sort_pilot_log,,v2,extra asks,0.023,0.1,True
+sort_pilot_log,,v3_trial,extra asks,0.023,0.1,True
+sort_pilot_log,,v1,messages sorted exactly right,0.735,0.85,False
+sort_pilot_log,,v2,messages sorted exactly right,0.971,0.85,True
+sort_pilot_log,,v3_trial,messages sorted exactly right,0.971,0.85,True
+sort_pilot_log,,v1,right article for the draft,0.939,0.8,True
+sort_pilot_log,,v2,right article for the draft,0.949,0.8,True
+sort_pilot_log,,v3_trial,right article for the draft,0.949,0.8,True

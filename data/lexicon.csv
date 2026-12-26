@@ -1,0 +1,97 @@
+category,term,weight
+pricing,pric(e|es|ing|ed),3
+pricing,quotes?,2
+pricing,discount\w*,3
+pricing,\d+ ?% ?off,3
+pricing,per vehicle,2
+pricing,list price,3
+pricing,cost\w*,2
+pricing,how much,2
+pricing,budget\w*,1
+pricing,volume tiers?,3
+pricing,cheaper,2
+pricing,price match\w*,3
+pricing,uplift,2
+pricing,add-?ons?,1
+pricing,public sector,2
+pricing,reseller\w*,2
+pricing,rfp,2
+deal_desk,payment terms?,3
+deal_desk,net ?\d{2},3
+deal_desk,quarterly billing,3
+deal_desk,monthly billing,3
+deal_desk,contract\w*,2
+deal_desk,msa,3
+deal_desk,liability,3
+deal_desk,redline\w*,3
+deal_desk,legal,2
+deal_desk,termination,3
+deal_desk,non-?standard,3
+deal_desk,po,2
+deal_desk,purchase order,2
+deal_desk,invoic\w*,1
+deal_desk,co-?term\w*,3
+deal_desk,clause\w*,2
+deal_desk,ramp(ed)? deal,3
+security,soc ?2,3
+security,security,3
+security,questionnaires?,3
+security,sig( lite)?,3
+security,caiq,3
+security,pen ?tests?,3
+security,encrypt\w*,3
+security,gdpr,3
+security,data residency,3
+security,hosted,2
+security,hosting,2
+security,iso ?27001,3
+security,infosec,3
+security,privacy,2
+security,breach\w*,3
+security,trust portal,3
+security,vendor (risk|assessment)\w*,3
+security,retention,2
+security,sso,2
+security,saml,2
+security,where (is|does) (the |their |our )?data,3
+technical,api,3
+technical,integrat\w*,3
+technical,geotab,3
+technical,samsara,3
+technical,sap,3
+technical,netsuite,3
+technical,dynamics,2
+technical,erp,3
+technical,webhooks?,3
+technical,offline,3
+technical,mobile app,2
+technical,sync\w*,2
+technical,rate limits?,3
+technical,technical,2
+technical,architecture,2
+technical,implementation,2
+technical,go-?live,2
+technical,migrat\w*,2
+technical,telematics,3
+technical,uptime,2
+technical,training,2
+technical,(does|can) (it|tidewell|the (app|product|platform)) (support|handle|do|work),3
+technical,feature\w*,1
+technical,connect\w*,1
+demo,demos?,3
+demo,poc,3
+demo,proof of concept,3
+demo,pilot,2
+demo,trial,2
+demo,walk ?through,2
+demo,sandbox,2
+demo,show (them|the customer|it off),2
+demo,workshop,2
+other,who owns,3
+other,territory,3
+other,hubspot,2
+other,commission\w*,3
+other,reassign\w*,3
+other,account owner,3
+other,access to,1
+other,crm,2

@@ -1,0 +1,14 @@
+metric_id,role,metric,unit,direction,target,before,pilot_v1,pilot_v2,replay_v1,replay_v2,result,judged_on,met
+M1,main,Median business hours to a first useful answer (every ask the team sent),ratio,down,0.5,6.289999999999999,4.845000000000001,3.8,3.7,2.74,0.604133545310016,pilot weeks 4-6 / before,False
+S1,driver,Asks answered within their answer-by time,share,up,0.85,0.6262135922330098,0.7474747474747475,0.8982035928143712,0.8246575342465754,0.9123287671232877,0.8982035928143712,pilot weeks 4-6,True
+S2,driver,Asks that reach the right owner first time (none missed or sent to the wrong team),share,up,0.95,,0.7340425531914894,0.9727272727272728,0.7452054794520548,0.9780821917808219,0.9727272727272728,pilot weeks 4-6,True
+S3,driver,Drafts the owner uses,share,up,0.5,,0.5106382978723404,0.7272727272727273,0.5041095890410959,0.6931506849315069,0.7272727272727273,pilot weeks 4-6,True
+G1,guardrail,Extra asks (asks the router made up),share,down,0.05,,0.0,0.02727272727272727,0.018050541516245487,0.021917808219178082,0.02727272727272727,pilot weeks 4-6,True
+G2,guardrail,Security asks that reach the security team without a re-ask,share,up,0.98,0.9032258064516129,0.7419354838709677,0.9310344827586207,0.8166666666666667,1.0,0.9310344827586207,pilot weeks 4-6,False
+G3,guardrail,Owner hours spent writing answers per week,hours,down,1.1,57.444999999999986,61.16000000000002,41.75666666666669,45.63666666666668,37.98833333333335,0.8324081513402968,replay v2 / replay v1,True
+G4,guardrail,Claude API cost per request (estimate),usd,down,0.05,,,,,0.013525703971119138,0.013525703971119138,replay v2 (estimate),True
+A1,adoption,Share of pilot requests sent through the router in week 6,share,up,0.8,,0.47480881691408006,0.7894736842105263,,,0.7894736842105263,pilot week 6,False
+A2,adoption,Reps who used the router in week 6 (of 14),count,up,12.0,,13.0,12.0,,,12.0,pilot week 6,True
+A3,adoption,Reps active in weeks 1-2 who are still active in weeks 5-6,share,up,0.9,,,0.9230769230769231,,,0.9230769230769231,pilot weeks 1-2 to 5-6,True
+A4,adoption,Median business days from kickoff to a rep's first router request,days,down,2.0,,,1.92,,,1.92,pilot,True
+A5,adoption,Thumbs up on answered requests,share,up,0.75,,0.5428571428571428,0.7924528301886793,,,0.7924528301886793,pilot weeks 4-6,True

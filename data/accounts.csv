@@ -1,0 +1,41 @@
+account_id,name,short_name,segment,region,vehicles,owner_rep,opp_stage,opp_close_date
+A01,Harbor Lane Logistics,Harbor Lane,Mid-market,East,180,R01,Negotiation,2026-10-18
+A02,Copperline Transit,Copperline,Enterprise,East,1400,R13,Proposal,2026-11-02
+A03,Redfern Haulage,Redfern,Mid-market,East,95,R02,Demo,2026-11-17
+A04,Bluegate Couriers,Bluegate,Mid-market,East,260,R03,Proposal,2026-10-08
+A05,Pinecrest Utilities,Pinecrest,Enterprise,Central,2100,R13,Discovery,2027-01-06
+A06,Marlow Waste Services,Marlow,Mid-market,East,140,R04,Negotiation,2026-10-02
+A07,Stonebridge Rentals,Stonebridge,Mid-market,Central,75,R05,Demo,2026-11-07
+A08,Aspen Valley Transit,Aspen Valley,Mid-market,West,210,R09,Proposal,2026-10-23
+A09,Kestrel Field Services,Kestrel,Mid-market,Central,120,R06,Negotiation,2026-10-11
+A10,Driftwood Movers,Driftwood,Mid-market,West,60,R10,Discovery,2026-12-07
+A11,Ironwood Construction,Ironwood,Enterprise,West,950,R14,Proposal,2026-10-28
+A12,Silverfin Foods,Silverfin,Mid-market,West,170,R11,Demo,2026-11-12
+A13,Maple Ridge School Bus,Maple Ridge,Mid-market,Central,230,R07,Proposal,2026-10-16
+A14,Lakeshore Plumbing Co,Lakeshore,Mid-market,East,45,R01,Closed won,
+A15,Granite Peak Towing,Granite Peak,Mid-market,West,80,R12,Negotiation,2026-10-06
+A16,Cedar Point Delivery,Cedar Point,Mid-market,Central,310,R08,Proposal,2026-10-20
+A17,Foxglove Landscaping,Foxglove,Mid-market,East,55,R02,Discovery,2026-12-17
+A18,Northgate Electrical,Northgate,Mid-market,Central,130,R05,Negotiation,2026-09-28
+A19,Oakhurst Ambulance,Oakhurst,Enterprise,East,600,R13,Negotiation,2026-10-13
+A20,Brightwell Linen,Brightwell,Mid-market,West,90,R09,Closed won,
+A21,Saltmarsh Fisheries Supply,Saltmarsh,Mid-market,East,70,R03,Demo,2026-11-22
+A22,Tamarack Pest Control,Tamarack,Mid-market,Central,110,R06,Proposal,2026-10-26
+A23,Westvale Hydro Services,Westvale,Enterprise,West,1700,R14,Discovery,2027-02-05
+A24,Juniper Bay Freight,Juniper Bay,Mid-market,West,280,R10,Negotiation,2026-10-09
+A25,Riverbend Rentals,Riverbend,Mid-market,Central,65,R07,Closed won,
+A26,Highfield Paving,Highfield,Mid-market,East,150,R04,Proposal,2026-10-30
+A27,Quarry Road Aggregates,Quarry Road,Mid-market,Central,190,R08,Demo,2026-11-27
+A28,Summit Crest HVAC,Summit Crest,Mid-market,West,100,R11,Proposal,2026-10-14
+A29,Willow Creek Dairy,Willow Creek,Mid-market,Central,85,R05,Discovery,2026-12-12
+A30,Bramble and Co Cleaning,Bramble,Mid-market,East,40,R01,Demo,2026-11-05
+A31,Thornbury Glass,Thornbury,Mid-market,West,50,R12,Closed won,
+A32,Elmstead Security Patrol,Elmstead,Mid-market,East,160,R02,Proposal,2026-10-22
+A33,Larchmont Courier,Larchmont,Mid-market,Central,205,R06,Negotiation,2026-10-04
+A34,Fairhaven Bus Lines,Fairhaven,Enterprise,Central,820,R13,Proposal,2026-11-09
+A35,Coldstream Refrigerated,Coldstream,Mid-market,West,240,R09,Demo,2026-11-15
+A36,Hollis Tree Care,Hollis,Mid-market,East,35,R03,Discovery,2026-12-27
+A37,Ravenwood Rail Services,Ravenwood,Enterprise,West,1100,R14,Negotiation,2026-10-18
+A38,Seabright Marine Supply,Seabright,Mid-market,East,60,R04,Proposal,2026-11-01
+A39,Wexford Rentals,Wexford,Mid-market,West,95,R10,Demo,2026-11-19
+A40,Dunmore Snow Removal,Dunmore,Mid-market,Central,125,R08,Negotiation,2026-10-07

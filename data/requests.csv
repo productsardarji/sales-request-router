@@ -1,0 +1,449 @@
+request_id,received_at,channel,rep_id,text,account_hint,period,week,gold_asks,gold_account,gold_articles,mention
+Q0001,2026-09-08 15:00:00,form,R01,"how long is implementation for Lakeshore, they want to go live before spring",A14,before,-4,technical,A14,K15,short
+Q0002,2026-09-08 08:22:00,email,R04,"Hi team, can we co-term Seabright's add-on contract with their main renewal. Thanks",,before,-4,deal_desk,A38,K04,short
+Q0003,2026-09-08 09:10:00,slack,R05,how much training is included? willow creek dairy has 6 admins? also they want quarterly billing,,before,-4,technical|deal_desk,A29,K20|K03,full
+Q0004,2026-09-08 14:15:00,slack,R05,"willow creek dairy budget is tight, what does the volume tier look like at 80 vehicles",,before,-4,pricing,A29,K01,full
+Q0005,2026-09-08 10:42:00,form,R06,"Tamarack Pest Control budget is tight, what does the volume tier look like at 110 vehicles",A22,before,-4,pricing,A22,K01,full
+Q0006,2026-09-08 10:02:00,form,R08,"what's our data retention policy after contract end, Quarry Road privacy team wants it in writing",A27,before,-4,security,A27,K17,short
+Q0007,2026-09-08 12:38:00,slack,R09,does it support Geotab? Brightwell has Geotab trackers on every truck,,before,-4,technical,A20,K09,short
+Q0008,2026-09-08 08:13:00,slack,R13,what are the API rate limits? Fairhaven's developer wants to sync work orders every minute,,before,-4,technical,A34,K11,short
+Q0009,2026-09-08 15:44:00,email,R14,"Hi team, westvale Hydro Services legal sent redlines on the MSA, liability cap and termination clause. Thanks",,before,-4,deal_desk,A23,K04,full
+Q0010,2026-09-08 08:26:00,email,R14,"Hi team, ironwood Construction is asking for our SOC 2 report before they sign. Thanks",,before,-4,security,A11,K05,full
+Q0011,2026-09-08 09:36:00,slack,R14,"bump: hi team, ironwood construction is asking for our soc 2 report before they sign. thanks",,before,-4,repeat:Q0010,A11,K05,full
+Q0012,2026-09-09 14:04:00,slack,R01,what's list price for 180 vehicles at Harbor Lane? they're asking for a quote this week,,before,-4,pricing,A01,K01,short
+Q0013,2026-09-09 17:37:00,form,R02,does it support Geotab? Elmstead Security Patrol has Geotab trackers on every truck,A32,before,-4,technical,A32,K09,full
+Q0014,2026-09-09 16:40:00,slack,R02,"Foxglove budget is tight, what does the volume tier look like at 50 vehicles? plus their IT asked about API limits",,before,-4,pricing|technical,A17,K01|K11,short
+Q0015,2026-09-09 13:52:00,form,R03,"Saltmarsh Fisheries Supply runs NetSuite, do we integrate with it",A21,before,-4,technical,A21,K10,full
+Q0016,2026-09-09 12:20:00,slack,R12,thornbury wants 8% off to sign. can i approve that or does it need deal desk,,before,-4,pricing,A31,K02,short
+Q0017,2026-09-09 16:04:00,email,R14,"Hi team, does it support Geotab? Ironwood has Geotab trackers on every truck. Thanks",,before,-4,technical,A11,K09,short
+Q0018,2026-09-09 16:35:00,slack,R14,does the platform encrypt data at rest? westvale hydro services infosec is asking,,before,-4,security,A23,K08,full
+Q0019,2026-09-10 16:37:00,email,R05,"Hi team, does it support Geotab? Willow Creek Dairy has Geotab trackers on every truck. Thanks",,before,-4,technical,A29,K09,full
+Q0020,2026-09-10 11:20:00,form,R07,"how much training is included? Riverbend has 6 admins, also can we set up a demo for their ops team",A25,before,-4,technical|demo,A25,K20|K13,short
+Q0021,2026-09-10 15:32:00,form,R08,what are the API rate limits? Dunmore Snow Removal's developer wants to sync work orders every minute,A40,before,-4,technical,A40,K11,full
+Q0022,2026-09-10 14:03:00,slack,R08,can we integrate with sap for dunmore? their erp is sap? one more thing: where is the data hosted,,before,-4,technical|security,A40,K10|K06,short
+Q0023,2026-09-10 17:57:00,slack,R09,brightwell linen is asking about a pilot or trial on 20 trucks,,before,-4,demo,A20,K14,full
+Q0024,2026-09-10 17:17:00,form,R11,"Summit Crest legal sent redlines on the MSA, liability cap and termination clause",A28,before,-4,deal_desk,A28,K04,short
+Q0025,2026-09-10 14:29:00,slack,R11,does it support geotab? summit crest has geotab trackers on every truck,,before,-4,technical,A28,K09,short
+Q0026,2026-09-10 08:04:00,form,R13,"Pinecrest Utilities sent a vendor risk assessment, 140 questions, can security take it",A05,before,-4,security,A05,K07,full
+Q0027,2026-09-10 16:02:00,form,R13,my commission on Copperline looks wrong this month,A02,before,-4,other,A02,,short
+Q0028,2026-09-10 15:13:00,slack,R14,how much training is included? Ironwood has 6 admins,,before,-4,technical,A11,K20,short
+Q0029,2026-09-11 14:50:00,slack,R07,can someone run a demo for mrsb next week? they want to see dispatch,,before,-4,demo,A13,K13,nickname
+Q0030,2026-09-11 08:03:00,form,R09,"Brightwell wants quarterly billing instead of annual upfront, is that ok",A20,before,-4,deal_desk,A20,K03,short
+Q0031,2026-09-11 13:22:00,email,R10,"Hi team, can someone run a demo for Juniper Bay next week? they want to see dispatch? one more thing: where is the data hosted. and their legal team has redlines on the MSA. Thanks",,before,-4,demo|security|deal_desk,A24,K13|K06|K04,short
+Q0032,2026-09-11 11:51:00,email,R10,"Hi team, driftwood is asking for our SOC 2 report before they sign. Thanks",,before,-4,security,A10,K05,short
+Q0033,2026-09-11 10:24:00,email,R12,"Hi team, granite Peak wants quarterly billing instead of annual upfront, is that ok. Thanks",,before,-4,deal_desk,A15,K03,short
+Q0034,2026-09-11 10:16:00,slack,R12,can someone reassign Granite Peak to me in HubSpot,,before,-4,other,A15,,short
+Q0035,2026-09-11 14:05:00,slack,R14,"does it support Geotab? Ironwood has Geotab trackers on every truck, also can we set up a demo for their ops team",,before,-4,technical|demo,A11,K09|K13,short
+Q0036,2026-09-11 12:22:00,slack,R14,how much is the parts inventory add-on per vehicle? ravenwood rail services asked,,before,-4,pricing,A37,K18,full
+Q0037,2026-09-14 13:30:00,email,R02,"Hi team, foxglove Landscaping wants 8% off to sign. can I approve that or does it need deal desk? and there's a security questionnaire coming, due Sep 21. Thanks",,before,-3,pricing|security,A17,K02|K07,full
+Q0038,2026-09-14 08:17:00,email,R03,"Hi team, saltmarsh Fisheries Supply legal sent redlines on the MSA, liability cap and termination clause. Thanks",,before,-3,deal_desk,A21,K04,full
+Q0039,2026-09-14 09:14:00,slack,R03,what's list price for 260 vehicles at bluegate couriers? they're asking for a quote this week,,before,-3,pricing,A04,K01,full
+Q0040,2026-09-14 15:07:00,slack,R04,can someone run a demo for Marlow Waste Services next week? they want to see dispatch,,before,-3,demo,A06,K13,full
+Q0041,2026-09-14 15:43:00,slack,R04,can we integrate with sap for seabright? their erp is sap,,before,-3,technical,A38,K10,short
+Q0042,2026-09-14 11:40:00,form,R05,looking for a presales walkthrough of the mobile side for Northgate Electrical,A18,before,-3,demo,A18,K13,full
+Q0043,2026-09-14 17:16:00,slack,R05,"Stonebridge wants 25% off to sign. can I approve that or does it need deal desk, plus their IT asked about API limits",,before,-3,pricing|technical,A07,K02|K11,short
+Q0044,2026-09-14 17:59:00,slack,R10,"need a price match for driftwood movers, they have a quote from a competitor about 8% lower",,before,-3,pricing,A10,K02,full
+Q0045,2026-09-14 14:15:00,email,R10,"Hi team, can someone run a demo for Wexford next week? they want to see dispatch. Thanks",,before,-3,demo,A39,K13,short
+Q0046,2026-09-14 17:17:00,slack,R12,"Granite Peak Towing needs SSO with SAML for their admins, security team is checking, plus they want 25% off, ok?",,before,-3,security|pricing,A15,K08|K02,full
+Q0047,2026-09-14 16:32:00,slack,R12,looking for a presales walkthrough of the mobile side for Granite Peak,,before,-3,demo,A15,K13,short
+Q0048,2026-09-14 14:05:00,form,R13,can Pinecrest go net 60? their AP team says net 30 is a problem? and how much is the fuel card add-on,A05,before,-3,deal_desk|pricing,A05,K03|K18,short
+Q0049,2026-09-14 17:29:00,form,R14,where is customer data hosted? Ravenwood Rail Services's IT wants data residency in Canada,A37,before,-3,security,A37,K06,full
+Q0050,2026-09-15 15:52:00,email,R02,"Hi team, does the platform encrypt data at rest? Foxglove infosec is asking. Thanks",,before,-3,security,A17,K08,short
+Q0051,2026-09-15 13:04:00,email,R03,"Hi team, can someone reassign Saltmarsh Fisheries Supply to me in HubSpot. Thanks",,before,-3,other,A21,,full
+Q0052,2026-09-15 16:06:00,slack,R10,"wexford wants a 30 day poc before signing, 90 vehicles",,before,-3,demo,A39,K14,short
+Q0053,2026-09-15 10:19:00,email,R12,"Hi team, what's list price for 50 vehicles at Thornbury? they're asking for a quote this week. Thanks",,before,-3,pricing,A31,K01,short
+Q0054,2026-09-15 10:35:00,slack,R14,"ravenwood runs netsuite, do we integrate with it",,before,-3,technical,A37,K10,short
+Q0055,2026-09-16 17:08:00,slack,R02,"Elmstead asked if we have webhooks for work order events, also what's pricing at 160 vehicles",,before,-3,technical|pricing,A32,K11|K01,short
+Q0056,2026-09-16 08:32:00,email,R04,"Hi team, who owns Highfield Paving now? I think it moved territory. Thanks",,before,-3,other,A26,,full
+Q0057,2026-09-16 17:25:00,email,R07,"Hi team, riverbend Rentals sent a vendor risk assessment, 140 questions, can security take it. Thanks",,before,-3,security,A25,K07,full
+Q0058,2026-09-16 13:51:00,email,R07,"Hi team, need a custom demo with Riverbend's own data, they sent a sample file. Thanks",,before,-3,demo,A25,K13,short
+Q0059,2026-09-16 10:44:00,form,R08,can the mobile app work offline? Cedar Point techs are in areas with no signal,A16,before,-3,technical,A16,K12,short
+Q0060,2026-09-16 16:14:00,form,R08,can someone run a demo for Dunmore next week? they want to see dispatch,A40,before,-3,demo,A40,K13,short
+Q0061,2026-09-16 09:24:00,email,R10,"Hi team, my commission on Wexford looks wrong this month. Thanks",,before,-3,other,A39,,short
+Q0062,2026-09-16 17:50:00,form,R12,"Thornbury Glass needs SSO with SAML for their admins, security team is checking",A31,before,-3,security,A31,K08,full
+Q0063,2026-09-16 09:58:00,slack,R13,can we integrate with sap for fairhaven bus lines? their erp is sap,,before,-3,technical,A34,K10,full
+Q0064,2026-09-17 11:01:00,slack,R04,"customer at Marlow Waste Services is asking for a discount of 18%, competitor quoted them cheaper",,before,-3,pricing,A06,K02,full
+Q0065,2026-09-17 16:12:00,email,R04,"Hi team, can we integrate with SAP for Marlow? their ERP is SAP. Thanks",,before,-3,technical,A06,K10,short
+Q0066,2026-09-17 10:21:00,form,R04,how much training is included? Marlow has 6 admins,A06,before,-3,technical,A06,K20,short
+Q0067,2026-09-17 08:02:00,email,R06,"Hi team, can someone run a demo for Kestrel Field Services next week? they want to see dispatch. Thanks",,before,-3,demo,A09,K13,full
+Q0068,2026-09-17 14:58:00,slack,R08,how much is the parts inventory add-on per vehicle? Quarry Road Aggregates asked? and their legal team has redlines on the MSA,,before,-3,pricing|deal_desk,A27,K18|K04,full
+Q0069,2026-09-17 08:48:00,form,R12,can Thornbury Glass go net 60? their AP team says net 30 is a problem,A31,before,-3,deal_desk,A31,K03,full
+Q0070,2026-09-17 08:19:00,slack,R13,can we co-term pinecrest utilities's add-on contract with their main renewal,,before,-3,deal_desk,A05,K04,full
+Q0071,2026-09-17 16:15:00,email,R13,"Hi team, oakhurst Ambulance wants a 30 day POC before signing, 600 vehicles? and there's a security questionnaire coming, due Sep 24. Thanks",,before,-3,demo|security,A19,K14|K07,full
+Q0072,2026-09-17 11:08:00,email,R14,"Hi team, i don't have access to the Ravenwood Rail Services record in the CRM. Thanks",,before,-3,other,A37,,full
+Q0073,2026-09-18 15:38:00,email,R02,"Hi team, foxglove Landscaping needs SSO with SAML for their admins, security team is checking. Thanks",,before,-3,security,A17,K08,full
+Q0074,2026-09-18 08:51:00,email,R03,"Hi team, need a price match for Hollis, they have a quote from a competitor about 15% lower. Thanks",,before,-3,pricing,A36,K02,short
+Q0075,2026-09-18 09:12:00,slack,R07,does it support geotab? mrsb has geotab trackers on every truck,,before,-3,technical,A13,K09,nickname
+Q0076,2026-09-18 08:22:00,form,R08,"Quarry Road needs a PO number on the invoice and monthly billing, who sets that up? and they asked about a POC. also they need our SOC 2 report",A27,before,-3,deal_desk|demo|security,A27,K03|K14|K05,short
+Q0077,2026-09-18 09:13:00,slack,R08,"dunmore snow removal wants quarterly billing instead of annual upfront, is that ok",,before,-3,deal_desk,A40,K03,full
+Q0078,2026-09-18 13:58:00,form,R09,"Brightwell Linen needs SSO with SAML for their admins, security team is checking",A20,before,-3,security,A20,K08,full
+Q0079,2026-09-18 16:34:00,slack,R12,what's our uptime commitment? Thornbury Glass ops lead asked,,before,-3,technical,A31,K16,full
+Q0080,2026-09-18 17:38:00,email,R13,"Hi team, what's list price for 600 vehicles at Oakhurst Ambulance? they're asking for a quote this week. Thanks",,before,-3,pricing,A19,K01,full
+Q0081,2026-09-18 08:20:00,email,R13,"Hi team, oakhurst runs NetSuite, do we integrate with it, also they want quarterly billing. also they need our SOC 2 report. Thanks",,before,-3,technical|deal_desk|security,A19,K10|K03|K05,short
+Q0082,2026-09-21 09:49:00,email,R01,"Hi team, lakeshore budget is tight, what does the volume tier look like at 40 vehicles. Thanks",,before,-2,pricing,A14,K01,short
+Q0083,2026-09-21 15:07:00,slack,R04,"Marlow Waste Services runs NetSuite, do we integrate with it",,before,-2,technical,A06,K10,full
+Q0084,2026-09-21 12:03:00,slack,R05,can we integrate with sap for northgate electrical? their erp is sap,,before,-2,technical,A18,K10,full
+Q0085,2026-09-21 10:41:00,slack,R06,"tamarack budget is tight, what does the volume tier look like at 110 vehicles",,before,-2,pricing,A22,K01,short
+Q0086,2026-09-21 08:36:00,email,R07,"Hi team, riverbend Rentals legal sent redlines on the MSA, liability cap and termination clause. Thanks",,before,-2,deal_desk,A25,K04,full
+Q0087,2026-09-21 12:37:00,slack,R11,can we integrate with sap for silverfin foods? their erp is sap,,before,-2,technical,A12,K10,full
+Q0088,2026-09-21 16:37:00,form,R12,can Granite Peak go net 60? their AP team says net 30 is a problem,A15,before,-2,deal_desk,A15,K03,short
+Q0089,2026-09-21 15:15:00,slack,R13,"clt says they have to buy through a reseller for the rfp, what's our pricing route, also does it integrate with samsara",,before,-2,pricing|technical,A02,K19|K09,nickname
+Q0090,2026-09-22 17:31:00,slack,R01,can someone reassign bramble and co cleaning to me in hubspot,,before,-2,other,A30,,full
+Q0091,2026-09-22 08:51:00,form,R02,what's list price for 90 vehicles at Redfern Haulage? they're asking for a quote this week,A03,before,-2,pricing,A03,K01,full
+Q0092,2026-09-22 17:37:00,slack,R07,does it support geotab? riverbend rentals has geotab trackers on every truck? also they want quarterly billing,,before,-2,technical|deal_desk,A25,K09|K03,full
+Q0093,2026-09-22 13:52:00,form,R08,looking for a presales walkthrough of the mobile side for Quarry Road,A27,before,-2,demo,A27,K13,short
+Q0094,2026-09-22 14:20:00,slack,R09,what are the API rate limits? Coldstream Refrigerated's developer wants to sync work orders every minute,,before,-2,technical,A35,K11,full
+Q0095,2026-09-22 10:33:00,email,R10,"Hi team, wexford runs NetSuite, do we integrate with it. Thanks",,before,-2,technical,A39,K10,short
+Q0096,2026-09-22 11:55:00,slack,R11,"Silverfin Foods needs a PO number on the invoice and monthly billing, who sets that up",,before,-2,deal_desk,A12,K03,full
+Q0097,2026-09-22 17:15:00,slack,R11,"how much is the parts inventory add-on per vehicle? summit crest hvac asked, also they need our soc 2 report",,before,-2,pricing|security,A28,K18|K05,full
+Q0098,2026-09-22 10:48:00,slack,R11,does the platform encrypt data at rest? Silverfin Foods infosec is asking,,before,-2,security,A12,K08,full
+Q0099,2026-09-22 13:07:00,form,R14,"how long is implementation for Westvale, they want to go live before spring",A23,before,-2,technical,A23,K15,short
+Q0100,2026-09-22 08:19:00,email,R14,"Hi team, ravenwood Rail Services needs a PO number on the invoice and monthly billing, who sets that up. Thanks",,before,-2,deal_desk,A37,K03,full
+Q0101,2026-09-23 15:15:00,slack,R02,"does it support geotab? foxglove has geotab trackers on every truck? and there's a security questionnaire coming, due sep 30. and their legal team has redlines on the msa",,before,-2,technical|security|deal_desk,A17,K09|K07|K04,short
+Q0102,2026-09-23 09:48:00,form,R05,what's list price for 70 vehicles at Stonebridge? they're asking for a quote this week,A07,before,-2,pricing,A07,K01,short
+Q0103,2026-09-23 10:29:00,form,R06,"Larchmont Courier wants a 30 day POC before signing, 200 vehicles? separately, can they do net 45. and how much is the fuel card add-on",A33,before,-2,demo|deal_desk|pricing,A33,K14|K03|K18,full
+Q0104,2026-09-23 13:06:00,form,R06,"Larchmont runs NetSuite, do we integrate with it",A33,before,-2,technical,A33,K10,short
+Q0105,2026-09-23 11:07:00,slack,R08,"how much training is included? cedar point has 6 admins, one more thing: where is the data hosted",,before,-2,technical|security,A16,K20|K06,short
+Q0106,2026-09-23 15:28:00,email,R09,"Hi team, what's list price for 210 vehicles at Aspen Valley? they're asking for a quote this week. Thanks",,before,-2,pricing,A08,K01,short
+Q0107,2026-09-23 10:55:00,form,R11,"Silverfin Foods says they have to buy through a reseller for the RFP, what's our pricing route",A12,before,-2,pricing,A12,K19,full
+Q0108,2026-09-23 12:33:00,slack,R13,what are the API rate limits? Oakhurst Ambulance's developer wants to sync work orders every minute,,before,-2,technical,A19,K11,full
+Q0109,2026-09-23 12:11:00,slack,R14,"customer at westvale hydro services is asking for a discount of 8%, competitor quoted them cheaper",,before,-2,pricing,A23,K02,full
+Q0110,2026-09-24 12:15:00,slack,R02,"Foxglove Landscaping wants a 30 day POC before signing, 50 vehicles",,before,-2,demo,A17,K14,full
+Q0111,2026-09-24 16:07:00,slack,R02,can the mobile app work offline? elmstead security patrol techs are in areas with no signal,,before,-2,technical,A32,K12,full
+Q0112,2026-09-24 15:49:00,email,R07,"Hi team, mRSB wants a 30 day POC before signing, 230 vehicles. Thanks",,before,-2,demo,A13,K14,nickname
+Q0113,2026-09-24 11:59:00,slack,R08,"need a custom demo with Dunmore Snow Removal's own data, they sent a sample file",,before,-2,demo,A40,K13,full
+Q0114,2026-09-24 11:16:00,email,R09,"Hi team, brightwell Linen sent a vendor risk assessment, 140 questions, can security take it? also what's pricing at 90 vehicles. Thanks",,before,-2,security|pricing,A20,K07|K01,full
+Q0115,2026-09-24 15:46:00,slack,R10,can we co-term jbf's add-on contract with their main renewal,,before,-2,deal_desk,A24,K04,nickname
+Q0116,2026-09-24 09:45:00,slack,R13,"pinecrest wants quarterly billing instead of annual upfront, is that ok",,before,-2,deal_desk,A05,K03,short
+Q0117,2026-09-24 14:47:00,slack,R14,what are the API rate limits? Ravenwood's developer wants to sync work orders every minute,,before,-2,technical,A37,K11,short
+Q0118,2026-09-25 14:08:00,form,R01,"Harbor Lane says they have to buy through a reseller for the RFP, what's our pricing route, also they want quarterly billing",A01,before,-2,pricing|deal_desk,A01,K19|K03,short
+Q0119,2026-09-25 16:14:00,email,R05,"Hi team, how much is the parts inventory add-on per vehicle? Willow Creek asked? and their legal team has redlines on the MSA. and they asked about a POC. Thanks",,before,-2,pricing|deal_desk|demo,A29,K18|K04|K14,short
+Q0120,2026-09-25 09:27:00,slack,R07,MRSB is asking about a pilot or trial on 20 trucks,,before,-2,demo,A13,K14,nickname
+Q0121,2026-09-25 13:19:00,slack,R07,"Riverbend Rentals says they have to buy through a reseller for the RFP, what's our pricing route",,before,-2,pricing,A25,K19,full
+Q0122,2026-09-25 17:47:00,slack,R08,"dunmore snow removal wants 15% off to sign. can i approve that or does it need deal desk, and they asked about a poc",,before,-2,pricing|demo,A40,K02|K14,full
+Q0123,2026-09-25 16:54:00,email,R09,"Hi team, can Coldstream go net 60? their AP team says net 30 is a problem. Thanks",,before,-2,deal_desk,A35,K03,short
+Q0124,2026-09-25 14:52:00,form,R11,can someone run a demo for Summit Crest HVAC next week? they want to see dispatch? one more thing: where is the data hosted,A28,before,-2,demo|security,A28,K13|K06,full
+Q0125,2026-09-25 11:06:00,slack,R13,"looking for a presales walkthrough of the mobile side for Pinecrest Utilities, and how much is the fuel card add-on",,before,-2,demo|pricing,A05,K13|K18,full
+Q0126,2026-09-25 11:27:00,form,R14,Ravenwood Rail Services wants 15% off to sign. can I approve that or does it need deal desk,A37,before,-2,pricing,A37,K02,full
+Q0127,2026-09-28 11:22:00,email,R03,"Hi team, can we co-term Hollis's add-on contract with their main renewal. Thanks",,before,-1,deal_desk,A36,K04,short
+Q0128,2026-09-28 10:42:00,form,R04,"what's our data retention policy after contract end, Marlow Waste Services privacy team wants it in writing? and how much is the fuel card add-on",A06,before,-1,security|pricing,A06,K17|K18,full
+Q0129,2026-09-28 10:24:00,email,R04,"Hi team, how much is the parts inventory add-on per vehicle? Highfield asked, and they asked about a POC. Thanks",,before,-1,pricing|demo,A26,K18|K14,short
+Q0130,2026-09-28 13:33:00,email,R06,"Hi team, how long is implementation for Kestrel, they want to go live before spring. Thanks",,before,-1,technical,A09,K15,short
+Q0131,2026-09-28 14:49:00,slack,R07,"mrsb sent a vendor risk assessment, 140 questions, can security take it",,before,-1,security,A13,K07,nickname
+Q0132,2026-09-28 16:51:00,slack,R08,"Quarry Road Aggregates budget is tight, what does the volume tier look like at 190 vehicles",,before,-1,pricing,A27,K01,full
+Q0133,2026-09-28 13:07:00,slack,R10,can the mobile app work offline? juniper bay techs are in areas with no signal,,before,-1,technical,A24,K12,short
+Q0134,2026-09-28 15:04:00,form,R10,can the mobile app work offline? Wexford Rentals techs are in areas with no signal? and they asked about a POC,A39,before,-1,technical|demo,A39,K12|K14,full
+Q0135,2026-09-28 15:03:00,email,R11,"Hi team, how long is implementation for Summit Crest HVAC, they want to go live before spring. Thanks",,before,-1,technical,A28,K15,full
+Q0136,2026-09-28 12:30:00,slack,R13,can we integrate with sap for oakhurst? their erp is sap,,before,-1,technical,A19,K10,short
+Q0137,2026-09-28 15:50:00,slack,R13,"need a custom demo with Fairhaven's own data, they sent a sample file",,before,-1,demo,A34,K13,short
+Q0138,2026-09-28 17:42:00,email,R14,"Hi team, does it support Geotab? Ravenwood has Geotab trackers on every truck, and there's a security questionnaire coming, due Oct 5. Thanks",,before,-1,technical|security,A37,K09|K07,short
+Q0139,2026-09-28 13:10:00,email,R14,"Hi team, can someone run a demo for Ironwood next week? they want to see dispatch, and how much is the fuel card add-on. Thanks",,before,-1,demo|pricing,A11,K13|K18,short
+Q0140,2026-09-29 14:41:00,slack,R01,"Bramble says they have to buy through a reseller for the RFP, what's our pricing route, plus their IT asked about API limits",,before,-1,pricing|technical,A30,K19|K11,short
+Q0141,2026-09-29 12:06:00,email,R02,"Hi team, can someone run a demo for Elmstead Security Patrol next week? they want to see dispatch. Thanks",,before,-1,demo,A32,K13,full
+Q0142,2026-09-29 17:57:00,slack,R03,"does the platform encrypt data at rest? Hollis infosec is asking, separately, can they do net 45",,before,-1,security|deal_desk,A36,K08|K03,short
+Q0143,2026-09-29 08:38:00,email,R03,"Hi team, bluegate legal sent redlines on the MSA, liability cap and termination clause. Thanks",,before,-1,deal_desk,A04,K04,short
+Q0144,2026-09-29 09:01:00,email,R07,"Hi team, how much is the parts inventory add-on per vehicle? Riverbend Rentals asked. Thanks",,before,-1,pricing,A25,K18,full
+Q0145,2026-09-29 11:17:00,slack,R08,who owns cedar point delivery now? i think it moved territory,,before,-1,other,A16,,full
+Q0146,2026-09-29 15:00:00,slack,R09,brightwell linen asked if we have webhooks for work order events,,before,-1,technical,A20,K11,full
+Q0147,2026-09-29 16:19:00,email,R09,"Hi team, need a price match for Aspen Valley, they have a quote from a competitor about 12% lower. Thanks",,before,-1,pricing,A08,K02,short
+Q0148,2026-09-29 08:13:00,slack,R13,what's our uptime commitment? fairhaven bus lines ops lead asked,,before,-1,technical,A34,K16,full
+Q0149,2026-09-29 17:31:00,slack,R13,"Oakhurst Ambulance budget is tight, what does the volume tier look like at 600 vehicles",,before,-1,pricing,A19,K01,full
+Q0150,2026-09-29 15:30:00,slack,R14,"Ironwood Construction needs a PO number on the invoice and monthly billing, who sets that up",,before,-1,deal_desk,A11,K03,full
+Q0151,2026-10-01 16:29:00,form,R03,looking for a presales walkthrough of the mobile side for Bluegate,A04,before,-1,demo,A04,K13,short
+Q0152,2026-10-01 13:05:00,slack,R05,"what are the api rate limits? stonebridge's developer wants to sync work orders every minute? also what's pricing at 70 vehicles. separately, can they do net 45",,before,-1,technical|pricing|deal_desk,A07,K11|K01|K03,short
+Q0153,2026-10-01 09:28:00,form,R05,what's our uptime commitment? Stonebridge Rentals ops lead asked,A07,before,-1,technical,A07,K16,full
+Q0154,2026-10-01 16:05:00,slack,R10,"jbf wants a 30 day poc before signing, 280 vehicles",,before,-1,demo,A24,K14,nickname
+Q0155,2026-10-01 14:39:00,slack,R11,"how long is implementation for silverfin foods, they want to go live before spring",,before,-1,technical,A12,K15,full
+Q0156,2026-10-01 14:13:00,slack,R12,my commission on thornbury glass looks wrong this month,,before,-1,other,A31,,full
+Q0157,2026-10-01 08:46:00,slack,R12,"what's our data retention policy after contract end, granite peak privacy team wants it in writing",,before,-1,security,A15,K17,short
+Q0158,2026-10-01 11:34:00,slack,R13,can we integrate with sap for copperline transit? their erp is sap,,before,-1,technical,A02,K10,full
+Q0159,2026-10-01 17:59:00,email,R13,"Hi team, can we co-term Fairhaven Bus Lines's add-on contract with their main renewal. Thanks",,before,-1,deal_desk,A34,K04,full
+Q0160,2026-10-02 16:57:00,slack,R04,seabright marine supply is asking about a pilot or trial on 20 trucks,,before,-1,demo,A38,K14,full
+Q0161,2026-10-02 08:14:00,email,R07,"Hi team, does the platform encrypt data at rest? MRSB infosec is asking. Thanks",,before,-1,security,A13,K08,nickname
+Q0162,2026-10-02 09:24:00,slack,R07,"bump: hi team, does the platform encrypt data at rest? mrsb infosec is asking. thanks",,before,-1,repeat:Q0161,A13,K08,nickname
+Q0163,2026-10-02 13:20:00,email,R09,"Hi team, does it support Geotab? Aspen Valley has Geotab trackers on every truck. Thanks",,before,-1,technical,A08,K09,short
+Q0164,2026-10-02 11:35:00,email,R10,"Hi team, does it support Geotab? JBF has Geotab trackers on every truck. Thanks",,before,-1,technical,A24,K09,nickname
+Q0165,2026-10-02 10:28:00,slack,R11,what are the api rate limits? summit crest hvac's developer wants to sync work orders every minute,,before,-1,technical,A28,K11,full
+Q0166,2026-10-02 08:27:00,email,R14,"Hi team, where is customer data hosted? Ravenwood Rail Services's IT wants data residency in Canada. Thanks",,before,-1,security,A37,K06,full
+Q0167,2026-10-05 11:41:00,slack,R03,"saltmarsh fisheries supply wants 25% off to sign. can i approve that or does it need deal desk, and they asked about a poc",,pilot,1,pricing|demo,A21,K02|K14,full
+Q0168,2026-10-05 12:28:00,email,R05,"Hi team, can we co-term Willow Creek's add-on contract with their main renewal. Thanks",,pilot,1,deal_desk,A29,K04,short
+Q0169,2026-10-05 08:43:00,email,R06,"Hi team, kestrel Field Services needs SSO with SAML for their admins, security team is checking. Thanks",,pilot,1,security,A09,K08,full
+Q0170,2026-10-05 11:48:00,slack,R08,my commission on Dunmore looks wrong this month,,pilot,1,other,A40,,short
+Q0171,2026-10-05 17:21:00,form,R08,can we integrate with SAP for Cedar Point? their ERP is SAP,A16,pilot,1,technical,A16,K10,short
+Q0172,2026-10-05 17:27:00,slack,R10,can someone reassign Driftwood to me in HubSpot,,pilot,1,other,A10,,short
+Q0173,2026-10-05 09:05:00,slack,R10,"can i get pricing for jbf, about 280 vehicles on pro? and they asked about a poc. separately, can they do net 45",,pilot,1,pricing|demo|deal_desk,A24,K01|K14|K03,nickname
+Q0174,2026-10-05 12:25:00,slack,R11,"can Summit Crest HVAC go net 60? their AP team says net 30 is a problem, one more thing: where is the data hosted",,pilot,1,deal_desk|security,A28,K03|K06,full
+Q0175,2026-10-05 16:44:00,email,R12,"Hi team, can I get pricing for Granite Peak, about 80 vehicles on Pro, one more thing: where is the data hosted. Thanks",,pilot,1,pricing|security,A15,K01|K06,short
+Q0176,2026-10-05 09:17:00,slack,R13,"need a price match for CLT, they have a quote from a competitor about 18% lower? and can the mobile app work offline",,pilot,1,pricing|technical,A02,K02|K12,nickname
+Q0177,2026-10-05 17:26:00,email,R14,"Hi team, how much training is included? Ravenwood Rail Services has 6 admins. Thanks",,pilot,1,technical,A37,K20,full
+Q0178,2026-10-06 08:06:00,slack,R01,"customer at lakeshore plumbing co is asking for a discount of 15%, competitor quoted them cheaper",,pilot,1,pricing,A14,K02,full
+Q0179,2026-10-06 09:16:00,slack,R01,"bump: customer at lakeshore plumbing co is asking for a discount of 15%, competitor quoted them cheaper",,pilot,1,repeat:Q0178,A14,K02,full
+Q0180,2026-10-06 12:12:00,slack,R01,"how long is implementation for lakeshore, they want to go live before spring",,pilot,1,technical,A14,K15,short
+Q0181,2026-10-06 13:14:00,slack,R04,highfield paving is asking for our soc 2 report before they sign,,pilot,1,security,A26,K05,full
+Q0182,2026-10-06 17:32:00,email,R05,"Hi team, does it support Geotab? Stonebridge Rentals has Geotab trackers on every truck. Thanks",,pilot,1,technical,A07,K09,full
+Q0183,2026-10-06 15:49:00,slack,R05,"Stonebridge sent a vendor risk assessment, 140 questions, can security take it? also can we set up a demo for their ops team. and how much is the fuel card add-on",,pilot,1,security|demo|pricing,A07,K07|K13|K18,short
+Q0184,2026-10-06 11:49:00,form,R05,does it support Geotab? Willow Creek Dairy has Geotab trackers on every truck,A29,pilot,1,technical,A29,K09,full
+Q0185,2026-10-06 13:24:00,slack,R07,can we integrate with sap for maple ridge school bus? their erp is sap,,pilot,1,technical,A13,K10,full
+Q0186,2026-10-06 12:52:00,slack,R09,"Brightwell Linen needs a PO number on the invoice and monthly billing, who sets that up? also what's pricing at 90 vehicles",,pilot,1,deal_desk|pricing,A20,K03|K01,full
+Q0187,2026-10-06 12:18:00,slack,R10,can we co-term Driftwood Movers's add-on contract with their main renewal,,pilot,1,deal_desk,A10,K04,full
+Q0188,2026-10-06 13:22:00,slack,R10,what are the api rate limits? driftwood movers's developer wants to sync work orders every minute,,pilot,1,technical,A10,K11,full
+Q0189,2026-10-06 08:12:00,slack,R11,"customer at silverfin is asking for a discount of 25%, competitor quoted them cheaper",,pilot,1,pricing,A12,K02,short
+Q0190,2026-10-06 10:41:00,form,R13,Pinecrest Utilities is asking about a pilot or trial on 20 trucks,A05,pilot,1,demo,A05,K14,full
+Q0191,2026-10-06 08:59:00,email,R14,"Hi team, can Westvale go net 60? their AP team says net 30 is a problem. Thanks",,pilot,1,deal_desk,A23,K03,short
+Q0192,2026-10-07 17:22:00,email,R01,"Hi team, can we integrate with SAP for Harbor Lane? their ERP is SAP. Thanks",,pilot,1,technical,A01,K10,short
+Q0193,2026-10-07 13:22:00,slack,R02,"foxglove landscaping wants quarterly billing instead of annual upfront, is that ok",,pilot,1,deal_desk,A17,K03,full
+Q0194,2026-10-07 17:15:00,slack,R03,can we integrate with SAP for Saltmarsh Fisheries Supply? their ERP is SAP,,pilot,1,technical,A21,K10,full
+Q0195,2026-10-07 14:17:00,slack,R03,"bluegate says they have to buy through a reseller for the rfp, what's our pricing route, plus their it asked about api limits. one more thing: where is the data hosted",,pilot,1,pricing|technical|security,A04,K19|K11|K06,short
+Q0196,2026-10-07 11:19:00,slack,R06,my commission on Larchmont looks wrong this month,,pilot,1,other,A33,,short
+Q0197,2026-10-07 15:46:00,email,R06,"Hi team, need a price match for Kestrel, they have a quote from a competitor about 25% lower. Thanks",,pilot,1,pricing,A09,K02,short
+Q0198,2026-10-07 17:06:00,slack,R07,"can someone run a demo for riverbend rentals next week? they want to see dispatch, and their legal team has redlines on the msa",,pilot,1,demo|deal_desk,A25,K13|K04,full
+Q0199,2026-10-07 13:18:00,form,R09,"AVT wants a 30 day POC before signing, 210 vehicles",A08,pilot,1,demo,A08,K14,nickname
+Q0200,2026-10-07 13:53:00,slack,R10,"need a custom demo with Juniper Bay Freight's own data, they sent a sample file, also they want quarterly billing",,pilot,1,demo|deal_desk,A24,K13|K03,full
+Q0201,2026-10-07 17:12:00,slack,R13,"what's our data retention policy after contract end, copperline privacy team wants it in writing",,pilot,1,security,A02,K17,short
+Q0202,2026-10-07 08:35:00,slack,R14,"Ravenwood Rail Services wants a 30 day POC before signing, 1100 vehicles",,pilot,1,demo,A37,K14,full
+Q0203,2026-10-07 09:30:00,slack,R14,"how much training is included? westvale hydro services has 6 admins, and their legal team has redlines on the msa",,pilot,1,technical|deal_desk,A23,K20|K04,full
+Q0204,2026-10-08 17:26:00,slack,R01,"need a custom demo with Harbor Lane Logistics's own data, they sent a sample file",,pilot,1,demo,A01,K13,full
+Q0205,2026-10-08 09:46:00,slack,R01,Bramble asked if we have webhooks for work order events,,pilot,1,technical,A30,K11,short
+Q0206,2026-10-08 13:27:00,slack,R02,what's our uptime commitment? Elmstead ops lead asked,,pilot,1,technical,A32,K16,short
+Q0207,2026-10-08 13:00:00,email,R03,"Hi team, looking for a presales walkthrough of the mobile side for Bluegate. Thanks",,pilot,1,demo,A04,K13,short
+Q0208,2026-10-08 14:46:00,form,R04,"Highfield wants a 30 day POC before signing, 150 vehicles",A26,pilot,1,demo,A26,K14,short
+Q0209,2026-10-08 11:58:00,slack,R05,"Willow Creek Dairy says they have to buy through a reseller for the RFP, what's our pricing route",,pilot,1,pricing,A29,K19,full
+Q0210,2026-10-08 17:44:00,slack,R05,"Stonebridge legal sent redlines on the MSA, liability cap and termination clause",,pilot,1,deal_desk,A07,K04,short
+Q0211,2026-10-08 16:12:00,form,R07,"Maple Ridge wants a 30 day POC before signing, 230 vehicles? and how much is the fuel card add-on",A13,pilot,1,demo|pricing,A13,K14|K18,short
+Q0212,2026-10-08 17:37:00,email,R12,"Hi team, how long is implementation for Granite Peak Towing, they want to go live before spring, one more thing: where is the data hosted. also can we set up a demo for their ops team. Thanks",,pilot,1,technical|security|demo,A15,K15|K06|K13,full
+Q0213,2026-10-08 09:34:00,slack,R13,how much is the parts inventory add-on per vehicle? Fairhaven Bus Lines asked,,pilot,1,pricing,A34,K18,full
+Q0214,2026-10-08 13:19:00,email,R13,"Hi team, can the mobile app work offline? Oakhurst Ambulance techs are in areas with no signal. Thanks",,pilot,1,technical,A19,K12,full
+Q0215,2026-10-09 13:15:00,email,R03,"Hi team, how long is implementation for Bluegate Couriers, they want to go live before spring. Thanks",,pilot,1,technical,A04,K15,full
+Q0216,2026-10-09 15:23:00,slack,R04,where is customer data hosted? marlow's it wants data residency in canada? and they asked about a poc,,pilot,1,security|demo,A06,K06|K14,short
+Q0217,2026-10-09 13:47:00,slack,R06,"larchmont wants quarterly billing instead of annual upfront, is that ok",,pilot,1,deal_desk,A33,K03,short
+Q0218,2026-10-09 15:42:00,slack,R07,customer at Maple Ridge wants a non-standard termination for convenience clause in the contract,,pilot,1,deal_desk,A13,K04,short
+Q0219,2026-10-09 16:42:00,form,R08,"what are the API rate limits? Dunmore Snow Removal's developer wants to sync work orders every minute, and their legal team has redlines on the MSA",A40,pilot,1,technical|deal_desk,A40,K11|K04,full
+Q0220,2026-10-09 17:36:00,email,R09,"Hi team, how long is implementation for AVT, they want to go live before spring? and how much is the fuel card add-on. Thanks",,pilot,1,technical|pricing,A08,K15|K18,nickname
+Q0221,2026-10-09 14:52:00,form,R09,"got a security questionnaire from Brightwell Linen (SIG Lite), due Oct 16",A20,pilot,1,security,A20,K07,full
+Q0222,2026-10-09 15:36:00,form,R13,what's list price for 820 vehicles at Fairhaven? they're asking for a quote this week,A34,pilot,1,pricing,A34,K01,short
+Q0223,2026-10-09 13:07:00,form,R13,"looking for a presales walkthrough of the mobile side for Pinecrest? plus they want 12% off, ok?",A05,pilot,1,demo|pricing,A05,K13|K02,short
+Q0224,2026-10-09 12:06:00,slack,R14,"got a security questionnaire from westvale (sig lite), due oct 16",,pilot,1,security,A23,K07,short
+Q0225,2026-10-13 08:42:00,slack,R02,"need a price match for foxglove landscaping, they have a quote from a competitor about 8% lower? also they need our soc 2 report",,pilot,2,pricing|security,A17,K02|K05,full
+Q0226,2026-10-13 10:45:00,slack,R03,bluegate couriers asked if we have webhooks for work order events,,pilot,2,technical,A04,K11,full
+Q0227,2026-10-13 08:58:00,slack,R03,how much is the parts inventory add-on per vehicle? saltmarsh fisheries supply asked,,pilot,2,pricing,A21,K18,full
+Q0228,2026-10-13 13:09:00,form,R05,"how long is implementation for Northgate Electrical, they want to go live before spring? one more thing: where is the data hosted",A18,pilot,2,technical|security,A18,K15|K06,full
+Q0229,2026-10-13 15:44:00,form,R09,"Coldstream Refrigerated wants a 30 day POC before signing, 240 vehicles",A35,pilot,2,demo,A35,K14,full
+Q0230,2026-10-13 17:54:00,email,R10,"Hi team, my commission on Juniper Bay Freight looks wrong this month. Thanks",,pilot,2,other,A24,,full
+Q0231,2026-10-13 13:14:00,email,R13,"Hi team, oakhurst Ambulance sent a vendor risk assessment, 140 questions, can security take it. Thanks",,pilot,2,security,A19,K07,full
+Q0232,2026-10-13 15:05:00,slack,R13,"Pinecrest Utilities legal sent redlines on the MSA, liability cap and termination clause",,pilot,2,deal_desk,A05,K04,full
+Q0233,2026-10-13 16:41:00,slack,R14,westvale hydro services wants 18% off to sign. can i approve that or does it need deal desk,,pilot,2,pricing,A23,K02,full
+Q0234,2026-10-14 16:56:00,slack,R01,customer at harbor lane wants a non-standard termination for convenience clause in the contract,,pilot,2,deal_desk,A01,K04,short
+Q0235,2026-10-14 11:39:00,slack,R04,can someone run a demo for seabright marine supply next week? they want to see dispatch,,pilot,2,demo,A38,K13,full
+Q0236,2026-10-14 09:59:00,slack,R04,can we co-term seabright's add-on contract with their main renewal,,pilot,2,deal_desk,A38,K04,short
+Q0237,2026-10-14 12:52:00,email,R05,"Hi team, does it support Geotab? Stonebridge Rentals has Geotab trackers on every truck. Thanks",,pilot,2,technical,A07,K09,full
+Q0238,2026-10-14 08:17:00,form,R07,"customer at Riverbend Rentals is asking for a discount of 8%, competitor quoted them cheaper, and can the mobile app work offline",A25,pilot,2,pricing|technical,A25,K02|K12,full
+Q0239,2026-10-14 12:43:00,form,R08,can the mobile app work offline? Cedar Point techs are in areas with no signal,A16,pilot,2,technical,A16,K12,short
+Q0240,2026-10-14 17:55:00,email,R09,"Hi team, brightwell wants a 30 day POC before signing, 90 vehicles. Thanks",,pilot,2,demo,A20,K14,short
+Q0241,2026-10-14 17:52:00,email,R09,"Hi team, got a security questionnaire from Brightwell Linen (SIG Lite), due Oct 21. Thanks",,pilot,2,security,A20,K07,full
+Q0242,2026-10-14 11:00:00,slack,R14,"need a price match for Ravenwood, they have a quote from a competitor about 18% lower",,pilot,2,pricing,A37,K02,short
+Q0243,2026-10-15 09:49:00,slack,R02,i don't have access to the redfern haulage record in the crm,,pilot,2,other,A03,,full
+Q0244,2026-10-15 10:54:00,slack,R06,how much training is included? tamarack has 6 admins,,pilot,2,technical,A22,K20,short
+Q0245,2026-10-15 11:36:00,form,R07,customer at Riverbend Rentals wants a non-standard termination for convenience clause in the contract,A25,pilot,2,deal_desk,A25,K04,full
+Q0246,2026-10-15 10:55:00,form,R10,"JBF is asking about a pilot or trial on 20 trucks? and there's a security questionnaire coming, due Oct 22",A24,pilot,2,demo|security,A24,K14|K07,nickname
+Q0247,2026-10-15 08:01:00,slack,R10,my commission on jbf looks wrong this month,,pilot,2,other,A24,,nickname
+Q0248,2026-10-15 14:30:00,email,R11,"Hi team, silverfin is asking about a pilot or trial on 20 trucks. Thanks",,pilot,2,demo,A12,K14,short
+Q0249,2026-10-15 13:08:00,slack,R11,"silverfin foods wants quarterly billing instead of annual upfront, is that ok",,pilot,2,deal_desk,A12,K03,full
+Q0250,2026-10-15 08:25:00,slack,R13,looking for a presales walkthrough of the mobile side for Pinecrest Utilities? also does it integrate with Samsara,,pilot,2,demo|technical,A05,K13|K09,full
+Q0251,2026-10-16 10:44:00,slack,R01,bramble and co cleaning is asking about a pilot or trial on 20 trucks,,pilot,2,demo,A30,K14,full
+Q0252,2026-10-16 10:47:00,form,R02,"need a price match for Foxglove Landscaping, they have a quote from a competitor about 8% lower",A17,pilot,2,pricing,A17,K02,full
+Q0253,2026-10-16 17:49:00,form,R03,"Hollis legal sent redlines on the MSA, liability cap and termination clause",A36,pilot,2,deal_desk,A36,K04,short
+Q0254,2026-10-16 12:23:00,email,R03,"Hi team, how long is implementation for Saltmarsh, they want to go live before spring. Thanks",,pilot,2,technical,A21,K15,short
+Q0255,2026-10-16 10:40:00,form,R04,"Marlow is asking about a pilot or trial on 20 trucks, plus their IT asked about API limits",A06,pilot,2,demo|technical,A06,K14|K11,short
+Q0256,2026-10-16 11:31:00,slack,R05,"can someone run a demo for Stonebridge next week? they want to see dispatch, and there's a security questionnaire coming, due Oct 23",,pilot,2,demo|security,A07,K13|K07,short
+Q0257,2026-10-16 17:00:00,form,R06,"Kestrel Field Services budget is tight, what does the volume tier look like at 120 vehicles",A09,pilot,2,pricing,A09,K01,full
+Q0258,2026-10-16 12:17:00,email,R07,"Hi team, looking for a presales walkthrough of the mobile side for Riverbend Rentals? plus they want 25% off, ok?. Thanks",,pilot,2,demo|pricing,A25,K13|K02,full
+Q0259,2026-10-16 14:42:00,email,R08,"Hi team, what are the API rate limits? Cedar Point Delivery's developer wants to sync work orders every minute. Thanks",,pilot,2,technical,A16,K11,full
+Q0260,2026-10-16 10:30:00,form,R10,"Wexford Rentals needs SSO with SAML for their admins, security team is checking",A39,pilot,2,security,A39,K08,full
+Q0261,2026-10-16 13:17:00,email,R12,"Hi team, need a price match for Thornbury Glass, they have a quote from a competitor about 15% lower. Thanks",,pilot,2,pricing,A31,K02,full
+Q0262,2026-10-16 08:40:00,slack,R13,"can i get pricing for fairhaven bus lines, about 820 vehicles on pro",,pilot,2,pricing,A34,K01,full
+Q0263,2026-10-19 10:52:00,email,R07,"Hi team, what are the API rate limits? Riverbend Rentals's developer wants to sync work orders every minute? also what's pricing at 60 vehicles. and there's a security questionnaire coming, due Oct 26. Thanks",,pilot,3,technical|pricing|security,A25,K11|K01|K07,full
+Q0264,2026-10-19 08:04:00,slack,R08,does it support Geotab? Cedar Point Delivery has Geotab trackers on every truck,,pilot,3,technical,A16,K09,full
+Q0265,2026-10-19 11:41:00,slack,R11,where is customer data hosted? silverfin foods's it wants data residency in canada,,pilot,3,security,A12,K06,full
+Q0266,2026-10-20 13:53:00,slack,R01,what's list price for 40 vehicles at bramble and co cleaning? they're asking for a quote this week,,pilot,3,pricing,A30,K01,full
+Q0267,2026-10-20 15:51:00,slack,R02,"Foxglove Landscaping asked if we have webhooks for work order events, also can we set up a demo for their ops team",,pilot,3,technical|demo,A17,K11|K13,full
+Q0268,2026-10-20 08:13:00,form,R05,"Northgate budget is tight, what does the volume tier look like at 130 vehicles",A18,pilot,3,pricing,A18,K01,short
+Q0269,2026-10-20 10:15:00,form,R05,"customer at Willow Creek Dairy is asking for a discount of 18%, competitor quoted them cheaper? also does it integrate with Samsara",A29,pilot,3,pricing|technical,A29,K02|K09,full
+Q0270,2026-10-20 16:31:00,slack,R07,customer at riverbend rentals wants a non-standard termination for convenience clause in the contract? also does it integrate with samsara,,pilot,3,deal_desk|technical,A25,K04|K09,full
+Q0271,2026-10-20 14:47:00,slack,R07,"maple ridge budget is tight, what does the volume tier look like at 230 vehicles",,pilot,3,pricing,A13,K01,short
+Q0272,2026-10-20 15:59:00,email,R08,"Hi team, cedar Point Delivery runs NetSuite, do we integrate with it. Thanks",,pilot,3,technical,A16,K10,full
+Q0273,2026-10-20 16:20:00,slack,R09,can aspen valley transit go net 60? their ap team says net 30 is a problem,,pilot,3,deal_desk,A08,K03,full
+Q0274,2026-10-20 17:39:00,slack,R09,"does the platform encrypt data at rest? avt infosec is asking, also can we set up a demo for their ops team. also what's pricing at 210 vehicles",,pilot,3,security|demo|pricing,A08,K08|K13|K01,nickname
+Q0275,2026-10-20 16:43:00,email,R11,"Hi team, need a price match for Summit Crest HVAC, they have a quote from a competitor about 8% lower. Thanks",,pilot,3,pricing,A28,K02,full
+Q0276,2026-10-20 09:29:00,slack,R12,"looking for a presales walkthrough of the mobile side for Granite Peak Towing, also they want quarterly billing",,pilot,3,demo|deal_desk,A15,K13|K03,full
+Q0277,2026-10-20 11:28:00,slack,R13,what's our uptime commitment? Fairhaven Bus Lines ops lead asked,,pilot,3,technical,A34,K16,full
+Q0278,2026-10-21 10:35:00,form,R01,"need a custom demo with Lakeshore's own data, they sent a sample file",A14,pilot,3,demo,A14,K13,short
+Q0279,2026-10-21 11:09:00,email,R03,"Hi team, can someone run a demo for Hollis Tree Care next week? they want to see dispatch. Thanks",,pilot,3,demo,A36,K13,full
+Q0280,2026-10-21 14:10:00,email,R04,"Hi team, seabright needs SSO with SAML for their admins, security team is checking. Thanks",,pilot,3,security,A38,K08,short
+Q0281,2026-10-21 16:55:00,email,R08,"Hi team, how long is implementation for Dunmore Snow Removal, they want to go live before spring. Thanks",,pilot,3,technical,A40,K15,full
+Q0282,2026-10-21 09:17:00,email,R08,"Hi team, how much is the parts inventory add-on per vehicle? Quarry Road asked. Thanks",,pilot,3,pricing,A27,K18,short
+Q0283,2026-10-21 11:03:00,email,R09,"Hi team, does the platform encrypt data at rest? Brightwell Linen infosec is asking. Thanks",,pilot,3,security,A20,K08,full
+Q0284,2026-10-21 09:49:00,form,R10,can the mobile app work offline? Wexford Rentals techs are in areas with no signal,A39,pilot,3,technical,A39,K12,full
+Q0285,2026-10-21 10:05:00,slack,R12,Thornbury Glass is asking about a pilot or trial on 20 trucks,,pilot,3,demo,A31,K14,full
+Q0286,2026-10-21 12:57:00,form,R13,does it support Geotab? Fairhaven Bus Lines has Geotab trackers on every truck,A34,pilot,3,technical,A34,K09,full
+Q0287,2026-10-21 12:44:00,slack,R14,what are the api rate limits? ravenwood rail services's developer wants to sync work orders every minute,,pilot,3,technical,A37,K11,full
+Q0288,2026-10-22 12:43:00,email,R03,"Hi team, hollis Tree Care needs a PO number on the invoice and monthly billing, who sets that up. Thanks",,pilot,3,deal_desk,A36,K03,full
+Q0289,2026-10-22 16:44:00,slack,R03,can someone run a demo for Saltmarsh next week? they want to see dispatch,,pilot,3,demo,A21,K13,short
+Q0290,2026-10-22 13:34:00,slack,R04,"seabright marine supply says they have to buy through a reseller for the rfp, what's our pricing route",,pilot,3,pricing,A38,K19,full
+Q0291,2026-10-22 14:14:00,form,R05,"Northgate says they have to buy through a reseller for the RFP, what's our pricing route, also can we set up a demo for their ops team",A18,pilot,3,pricing|demo,A18,K19|K13,short
+Q0292,2026-10-22 15:34:00,form,R05,"Can I get pricing for Stonebridge Rentals, about 70 vehicles on Pro",A07,pilot,3,pricing,A07,K01,full
+Q0293,2026-10-22 15:43:00,slack,R06,"kestrel field services wants 15% off to sign. can i approve that or does it need deal desk, and there's a security questionnaire coming, due oct 29",,pilot,3,pricing|security,A09,K02|K07,full
+Q0294,2026-10-22 15:13:00,slack,R07,"Maple Ridge School Bus legal sent redlines on the MSA, liability cap and termination clause",,pilot,3,deal_desk,A13,K04,full
+Q0295,2026-10-22 08:28:00,email,R07,"Hi team, what's our data retention policy after contract end, Maple Ridge privacy team wants it in writing. Thanks",,pilot,3,security,A13,K17,short
+Q0296,2026-10-22 16:16:00,form,R08,"how much training is included? Quarry Road Aggregates has 6 admins, one more thing: where is the data hosted. and their legal team has redlines on the MSA",A27,pilot,3,technical|security|deal_desk,A27,K20|K06|K04,full
+Q0297,2026-10-22 16:28:00,slack,R09,looking for a presales walkthrough of the mobile side for coldstream,,pilot,3,demo,A35,K13,short
+Q0298,2026-10-22 08:18:00,email,R09,"Hi team, can I get pricing for Brightwell Linen, about 90 vehicles on Pro. Thanks",,pilot,3,pricing,A20,K01,full
+Q0299,2026-10-22 16:19:00,form,R11,what's list price for 170 vehicles at Silverfin? they're asking for a quote this week,A12,pilot,3,pricing,A12,K01,short
+Q0300,2026-10-22 17:02:00,slack,R13,does it support geotab? clt has geotab trackers on every truck,,pilot,3,technical,A02,K09,nickname
+Q0301,2026-10-22 14:46:00,form,R14,"Westvale needs SSO with SAML for their admins, security team is checking, and their legal team has redlines on the MSA",A23,pilot,3,security|deal_desk,A23,K08|K04,short
+Q0302,2026-10-22 17:28:00,email,R14,"Hi team, need a custom demo with Westvale Hydro Services's own data, they sent a sample file. Thanks",,pilot,3,demo,A23,K13,full
+Q0303,2026-10-23 16:35:00,form,R01,customer at Lakeshore wants a non-standard termination for convenience clause in the contract,A14,pilot,3,deal_desk,A14,K04,short
+Q0304,2026-10-23 10:12:00,slack,R01,"Harbor Lane says they have to buy through a reseller for the RFP, what's our pricing route? plus their IT asked about API limits. also can we set up a demo for their ops team",,pilot,3,pricing|technical|demo,A01,K19|K11|K13,short
+Q0305,2026-10-23 11:22:00,slack,R01,"bump: harbor lane says they have to buy through a reseller for the rfp, what's our pricing route? plus their it asked about api limits. also can we set up a demo for their ops team",,pilot,3,repeat:Q0304,A01,K19|K11|K13,short
+Q0306,2026-10-23 17:44:00,slack,R03,"looking for a presales walkthrough of the mobile side for saltmarsh, and there's a security questionnaire coming, due oct 30",,pilot,3,demo|security,A21,K13|K07,short
+Q0307,2026-10-23 16:36:00,slack,R04,"how much is the parts inventory add-on per vehicle? highfield asked, one more thing: where is the data hosted",,pilot,3,pricing|security,A26,K18|K06,short
+Q0308,2026-10-23 12:16:00,slack,R04,"customer at seabright marine supply is asking for a discount of 25%, competitor quoted them cheaper",,pilot,3,pricing,A38,K02,full
+Q0309,2026-10-23 17:46:00,slack,R06,"kestrel field services runs netsuite, do we integrate with it? and there's a security questionnaire coming, due oct 30",,pilot,3,technical|security,A09,K10|K07,full
+Q0310,2026-10-23 16:42:00,slack,R06,can someone run a demo for Larchmont Courier next week? they want to see dispatch? also does it integrate with Samsara,,pilot,3,demo|technical,A33,K13|K09,full
+Q0311,2026-10-23 12:29:00,slack,R07,can we integrate with SAP for Maple Ridge? their ERP is SAP,,pilot,3,technical,A13,K10,short
+Q0312,2026-10-23 17:11:00,slack,R08,"can someone run a demo for Quarry Road next week? they want to see dispatch? plus they want 18% off, ok?",,pilot,3,demo|pricing,A27,K13|K02,short
+Q0313,2026-10-23 16:43:00,slack,R10,who owns wexford rentals now? i think it moved territory,,pilot,3,other,A39,,full
+Q0314,2026-10-23 15:20:00,email,R12,"Hi team, thornbury Glass is asking for our SOC 2 report before they sign? and their legal team has redlines on the MSA. Thanks",,pilot,3,security|deal_desk,A31,K05|K04,full
+Q0315,2026-10-23 10:57:00,slack,R13,"oakhurst says they have to buy through a reseller for the rfp, what's our pricing route? and can the mobile app work offline",,pilot,3,pricing|technical,A19,K19|K12,short
+Q0316,2026-10-26 16:42:00,slack,R01,bramble and co cleaning is asking about a pilot or trial on 20 trucks,,pilot,4,demo,A30,K14,full
+Q0317,2026-10-26 15:28:00,slack,R03,who owns Hollis now? I think it moved territory,,pilot,4,other,A36,,short
+Q0318,2026-10-26 17:18:00,slack,R04,does the platform encrypt data at rest? Marlow Waste Services infosec is asking,,pilot,4,security,A06,K08,full
+Q0319,2026-10-26 12:18:00,email,R04,"Hi team, can someone run a demo for Marlow Waste Services next week? they want to see dispatch. Thanks",,pilot,4,demo,A06,K13,full
+Q0320,2026-10-26 14:44:00,slack,R08,Dunmore Snow Removal wants 12% off to sign. can I approve that or does it need deal desk,,pilot,4,pricing,A40,K02,full
+Q0321,2026-10-26 13:44:00,slack,R11,"customer at silverfin is asking for a discount of 15%, competitor quoted them cheaper",,pilot,4,pricing,A12,K02,short
+Q0322,2026-10-26 17:07:00,form,R13,can we co-term Pinecrest's add-on contract with their main renewal,A05,pilot,4,deal_desk,A05,K04,short
+Q0323,2026-10-26 14:14:00,slack,R14,"Ironwood sent a vendor risk assessment, 140 questions, can security take it",,pilot,4,security,A11,K07,short
+Q0324,2026-10-27 16:11:00,slack,R01,"need a custom demo with Bramble and Co Cleaning's own data, they sent a sample file",,pilot,4,demo,A30,K13,full
+Q0325,2026-10-27 11:11:00,slack,R02,what are the api rate limits? elmstead security patrol's developer wants to sync work orders every minute,,pilot,4,technical,A32,K11,full
+Q0326,2026-10-27 17:39:00,form,R03,"where is customer data hosted? Hollis's IT wants data residency in Canada, also what's pricing at 30 vehicles",A36,pilot,4,security|pricing,A36,K06|K01,short
+Q0327,2026-10-27 15:55:00,email,R03,"Hi team, bluegate needs SSO with SAML for their admins, security team is checking. Thanks",,pilot,4,security,A04,K08,short
+Q0328,2026-10-27 10:16:00,slack,R06,"Tamarack Pest Control wants quarterly billing instead of annual upfront, is that ok, also does it integrate with Samsara",,pilot,4,deal_desk|technical,A22,K03|K09,full
+Q0329,2026-10-27 11:51:00,slack,R08,can we integrate with SAP for Dunmore? their ERP is SAP,,pilot,4,technical,A40,K10,short
+Q0330,2026-10-27 15:52:00,slack,R08,does it support geotab? cedar point delivery has geotab trackers on every truck,,pilot,4,technical,A16,K09,full
+Q0331,2026-10-27 16:47:00,email,R09,"Hi team, brightwell Linen runs NetSuite, do we integrate with it. Thanks",,pilot,4,technical,A20,K10,full
+Q0332,2026-10-27 14:03:00,slack,R10,"need a custom demo with wexford rentals's own data, they sent a sample file, also they want quarterly billing",,pilot,4,demo|deal_desk,A39,K13|K03,full
+Q0333,2026-10-27 13:09:00,form,R11,"need a price match for Silverfin Foods, they have a quote from a competitor about 25% lower",A12,pilot,4,pricing,A12,K02,full
+Q0334,2026-10-27 08:38:00,slack,R12,"granite peak towing says they have to buy through a reseller for the rfp, what's our pricing route",,pilot,4,pricing,A15,K19,full
+Q0335,2026-10-28 11:31:00,email,R04,"Hi team, highfield is asking about a pilot or trial on 20 trucks. Thanks",,pilot,4,demo,A26,K14,short
+Q0336,2026-10-28 11:17:00,slack,R05,"stonebridge legal sent redlines on the msa, liability cap and termination clause? and can the mobile app work offline. also what's pricing at 70 vehicles",,pilot,4,deal_desk|technical|pricing,A07,K04|K12|K01,short
+Q0337,2026-10-28 16:48:00,slack,R05,looking for a presales walkthrough of the mobile side for willow creek dairy,,pilot,4,demo,A29,K13,full
+Q0338,2026-10-28 12:31:00,slack,R06,how much training is included? kestrel has 6 admins,,pilot,4,technical,A09,K20,short
+Q0339,2026-10-28 13:14:00,form,R08,"does it support Geotab? Cedar Point Delivery has Geotab trackers on every truck, also can we set up a demo for their ops team",A16,pilot,4,technical|demo,A16,K09|K13,full
+Q0340,2026-10-28 11:42:00,slack,R10,"looking for a presales walkthrough of the mobile side for wexford rentals, and can the mobile app work offline",,pilot,4,demo|technical,A39,K13|K12,full
+Q0341,2026-10-28 17:43:00,email,R12,"Hi team, thornbury wants 25% off to sign. can I approve that or does it need deal desk. Thanks",,pilot,4,pricing,A31,K02,short
+Q0342,2026-10-28 11:43:00,slack,R13,"need a custom demo with Fairhaven Bus Lines's own data, they sent a sample file",,pilot,4,demo,A34,K13,full
+Q0343,2026-10-28 10:45:00,form,R14,how much training is included? Ironwood Construction has 6 admins,A11,pilot,4,technical,A11,K20,full
+Q0344,2026-10-29 08:12:00,form,R02,looking for a presales walkthrough of the mobile side for Elmstead Security Patrol,A32,pilot,4,demo,A32,K13,full
+Q0345,2026-10-29 12:08:00,slack,R05,customer at Willow Creek wants a non-standard termination for convenience clause in the contract,,pilot,4,deal_desk,A29,K04,short
+Q0346,2026-10-29 15:20:00,slack,R06,"Tamarack wants a 30 day POC before signing, 110 vehicles, plus their IT asked about API limits",,pilot,4,demo|technical,A22,K14|K11,short
+Q0347,2026-10-29 10:57:00,email,R07,"Hi team, riverbend sent a vendor risk assessment, 140 questions, can security take it. Thanks",,pilot,4,security,A25,K07,short
+Q0348,2026-10-29 17:40:00,email,R10,"Hi team, need a price match for Driftwood, they have a quote from a competitor about 12% lower? also they want quarterly billing. Thanks",,pilot,4,pricing|deal_desk,A10,K02|K03,short
+Q0349,2026-10-29 17:46:00,slack,R11,"silverfin wants a 30 day poc before signing, 170 vehicles",,pilot,4,demo,A12,K14,short
+Q0350,2026-10-29 15:58:00,slack,R13,"fairhaven bus lines wants a 30 day poc before signing, 820 vehicles? and how much is the fuel card add-on",,pilot,4,demo|pricing,A34,K14|K18,full
+Q0351,2026-10-29 13:56:00,form,R13,"how long is implementation for Pinecrest Utilities, they want to go live before spring? one more thing: where is the data hosted",A05,pilot,4,technical|security,A05,K15|K06,full
+Q0352,2026-10-30 12:17:00,form,R04,"Seabright Marine Supply says they have to buy through a reseller for the RFP, what's our pricing route",A38,pilot,4,pricing,A38,K19,full
+Q0353,2026-10-30 16:22:00,email,R05,"Hi team, need a price match for Stonebridge Rentals, they have a quote from a competitor about 25% lower. Thanks",,pilot,4,pricing,A07,K02,full
+Q0354,2026-10-30 13:47:00,slack,R07,"maple ridge wants quarterly billing instead of annual upfront, is that ok",,pilot,4,deal_desk,A13,K03,short
+Q0355,2026-10-30 15:01:00,slack,R08,"does it support Geotab? Cedar Point Delivery has Geotab trackers on every truck, one more thing: where is the data hosted",,pilot,4,technical|security,A16,K09|K06,full
+Q0356,2026-10-30 16:04:00,slack,R09,i don't have access to the avt record in the crm,,pilot,4,other,A08,,nickname
+Q0357,2026-10-30 14:08:00,email,R12,"Hi team, granite Peak Towing says they have to buy through a reseller for the RFP, what's our pricing route. Thanks",,pilot,4,pricing,A15,K19,full
+Q0358,2026-10-30 08:03:00,slack,R13,looking for a presales walkthrough of the mobile side for pinecrest utilities,,pilot,4,demo,A05,K13,full
+Q0359,2026-11-02 16:19:00,slack,R01,what are the API rate limits? Harbor Lane Logistics's developer wants to sync work orders every minute,,pilot,5,technical,A01,K11,full
+Q0360,2026-11-02 08:07:00,form,R03,"Hollis Tree Care needs SSO with SAML for their admins, security team is checking",A36,pilot,5,security,A36,K08,full
+Q0361,2026-11-02 11:09:00,slack,R04,"customer at seabright is asking for a discount of 18%, competitor quoted them cheaper",,pilot,5,pricing,A38,K02,short
+Q0362,2026-11-02 12:19:00,slack,R04,"bump: customer at seabright is asking for a discount of 18%, competitor quoted them cheaper",,pilot,5,repeat:Q0361,A38,K02,short
+Q0363,2026-11-02 11:54:00,slack,R06,can the mobile app work offline? Larchmont techs are in areas with no signal,,pilot,5,technical,A33,K12,short
+Q0364,2026-11-02 08:39:00,slack,R07,"mrsb is asking for our soc 2 report before they sign, also what's pricing at 230 vehicles",,pilot,5,security|pricing,A13,K05|K01,nickname
+Q0365,2026-11-02 10:10:00,email,R11,"Hi team, summit Crest HVAC sent a vendor risk assessment, 140 questions, can security take it. Thanks",,pilot,5,security,A28,K07,full
+Q0366,2026-11-02 17:57:00,slack,R14,"westvale hydro services wants quarterly billing instead of annual upfront, is that ok, also what's pricing at 1700 vehicles",,pilot,5,deal_desk|pricing,A23,K03|K01,full
+Q0367,2026-11-03 09:02:00,slack,R04,can someone reassign Seabright Marine Supply to me in HubSpot,,pilot,5,other,A38,,full
+Q0368,2026-11-03 13:01:00,slack,R05,does it support geotab? stonebridge rentals has geotab trackers on every truck,,pilot,5,technical,A07,K09,full
+Q0369,2026-11-03 15:34:00,slack,R06,"Kestrel Field Services budget is tight, what does the volume tier look like at 120 vehicles? one more thing: where is the data hosted",,pilot,5,pricing|security,A09,K01|K06,full
+Q0370,2026-11-03 09:16:00,slack,R06,tamarack is asking for our soc 2 report before they sign,,pilot,5,security,A22,K05,short
+Q0371,2026-11-03 15:11:00,slack,R12,who owns Thornbury Glass now? I think it moved territory,,pilot,5,other,A31,,full
+Q0372,2026-11-03 10:50:00,email,R12,"Hi team, thornbury Glass needs a PO number on the invoice and monthly billing, who sets that up? and they asked about a POC. Thanks",,pilot,5,deal_desk|demo,A31,K03|K14,full
+Q0373,2026-11-03 14:10:00,form,R13,does the platform encrypt data at rest? Oakhurst Ambulance infosec is asking,A19,pilot,5,security,A19,K08,full
+Q0374,2026-11-03 16:19:00,email,R13,"Hi team, does the platform encrypt data at rest? Pinecrest Utilities infosec is asking. Thanks",,pilot,5,security,A05,K08,full
+Q0375,2026-11-03 11:21:00,slack,R14,"need a custom demo with Westvale's own data, they sent a sample file",,pilot,5,demo,A23,K13,short
+Q0376,2026-11-03 17:38:00,slack,R14,"ravenwood needs a po number on the invoice and monthly billing, who sets that up",,pilot,5,deal_desk,A37,K03,short
+Q0377,2026-11-04 15:32:00,slack,R01,"got a security questionnaire from harbor lane logistics (sig lite), due nov 11",,pilot,5,security,A01,K07,full
+Q0378,2026-11-04 15:31:00,slack,R03,who owns Saltmarsh Fisheries Supply now? I think it moved territory,,pilot,5,other,A21,,full
+Q0379,2026-11-04 09:16:00,slack,R05,how much training is included? willow creek dairy has 6 admins,,pilot,5,technical,A29,K20,full
+Q0380,2026-11-04 17:08:00,email,R08,"Hi team, looking for a presales walkthrough of the mobile side for Cedar Point Delivery. Thanks",,pilot,5,demo,A16,K13,full
+Q0381,2026-11-04 10:14:00,email,R08,"Hi team, cedar Point runs NetSuite, do we integrate with it. Thanks",,pilot,5,technical,A16,K10,short
+Q0382,2026-11-04 10:46:00,slack,R10,who owns driftwood movers now? i think it moved territory,,pilot,5,other,A10,,full
+Q0383,2026-11-04 09:57:00,email,R11,"Hi team, can someone run a demo for Summit Crest HVAC next week? they want to see dispatch. Thanks",,pilot,5,demo,A28,K13,full
+Q0384,2026-11-04 16:06:00,slack,R12,"need a custom demo with granite peak's own data, they sent a sample file",,pilot,5,demo,A15,K13,short
+Q0385,2026-11-04 11:10:00,slack,R13,can someone run a demo for oakhurst ambulance next week? they want to see dispatch,,pilot,5,demo,A19,K13,full
+Q0386,2026-11-04 13:22:00,slack,R14,customer at Ravenwood Rail Services wants a non-standard termination for convenience clause in the contract,,pilot,5,deal_desk,A37,K04,full
+Q0387,2026-11-04 13:27:00,slack,R14,customer at ironwood construction wants a non-standard termination for convenience clause in the contract? plus their it asked about api limits,,pilot,5,deal_desk|technical,A11,K04|K11,full
+Q0388,2026-11-05 11:25:00,slack,R01,"can i get pricing for lakeshore plumbing co, about 40 vehicles on pro, and they asked about a poc",,pilot,5,pricing|demo,A14,K01|K14,full
+Q0389,2026-11-05 13:09:00,form,R02,"what are the API rate limits? Redfern's developer wants to sync work orders every minute? and there's a security questionnaire coming, due Nov 12. also what's pricing at 90 vehicles",A03,pilot,5,technical|security|pricing,A03,K11|K07|K01,short
+Q0390,2026-11-05 11:47:00,slack,R03,"bluegate couriers legal sent redlines on the msa, liability cap and termination clause",,pilot,5,deal_desk,A04,K04,full
+Q0391,2026-11-05 17:24:00,slack,R04,can the mobile app work offline? seabright techs are in areas with no signal,,pilot,5,technical,A38,K12,short
+Q0392,2026-11-05 14:33:00,slack,R05,can we integrate with sap for willow creek? their erp is sap,,pilot,5,technical,A29,K10,short
+Q0393,2026-11-05 08:59:00,slack,R07,"riverbend says they have to buy through a reseller for the rfp, what's our pricing route? and there's a security questionnaire coming, due nov 12",,pilot,5,pricing|security,A25,K19|K07,short
+Q0394,2026-11-05 10:23:00,slack,R08,"Dunmore says they have to buy through a reseller for the RFP, what's our pricing route",,pilot,5,pricing,A40,K19,short
+Q0395,2026-11-05 17:20:00,email,R09,"Hi team, coldstream Refrigerated sent a vendor risk assessment, 140 questions, can security take it, also can we set up a demo for their ops team. Thanks",,pilot,5,security|demo,A35,K07|K13,full
+Q0396,2026-11-05 12:09:00,slack,R09,can we integrate with sap for brightwell? their erp is sap,,pilot,5,technical,A20,K10,short
+Q0397,2026-11-05 16:49:00,email,R12,"Hi team, how much is the parts inventory add-on per vehicle? Granite Peak Towing asked? and their legal team has redlines on the MSA. Thanks",,pilot,5,pricing|deal_desk,A15,K18|K04,full
+Q0398,2026-11-05 10:14:00,form,R12,can someone reassign Thornbury to me in HubSpot,A31,pilot,5,other,A31,,short
+Q0399,2026-11-05 10:47:00,email,R13,"Hi team, what are the API rate limits? Oakhurst Ambulance's developer wants to sync work orders every minute. Thanks",,pilot,5,technical,A19,K11,full
+Q0400,2026-11-06 08:58:00,slack,R03,how much is the parts inventory add-on per vehicle? bluegate couriers asked,,pilot,5,pricing,A04,K18,full
+Q0401,2026-11-06 13:29:00,slack,R03,does it support Geotab? Bluegate Couriers has Geotab trackers on every truck,,pilot,5,technical,A04,K09,full
+Q0402,2026-11-06 09:40:00,email,R05,"Hi team, does the platform encrypt data at rest? Willow Creek infosec is asking. Thanks",,pilot,5,security,A29,K08,short
+Q0403,2026-11-06 15:45:00,email,R07,"Hi team, how much is the parts inventory add-on per vehicle? Riverbend Rentals asked. Thanks",,pilot,5,pricing,A25,K18,full
+Q0404,2026-11-06 11:05:00,slack,R09,"got a security questionnaire from Brightwell Linen (SIG Lite), due Nov 13",,pilot,5,security,A20,K07,full
+Q0405,2026-11-06 15:44:00,email,R10,"Hi team, driftwood Movers wants quarterly billing instead of annual upfront, is that ok? also can we set up a demo for their ops team. and can the mobile app work offline. Thanks",,pilot,5,deal_desk|demo|technical,A10,K03|K13|K12,full
+Q0406,2026-11-06 15:39:00,form,R11,"Summit Crest HVAC wants quarterly billing instead of annual upfront, is that ok",A28,pilot,5,deal_desk,A28,K03,full
+Q0407,2026-11-06 14:50:00,slack,R12,"thornbury glass says they have to buy through a reseller for the rfp, what's our pricing route",,pilot,5,pricing,A31,K19,full
+Q0408,2026-11-06 16:00:00,slack,R12,"bump: thornbury glass says they have to buy through a reseller for the rfp, what's our pricing route",,pilot,5,repeat:Q0407,A31,K19,full
+Q0409,2026-11-06 15:43:00,form,R14,can the mobile app work offline? Westvale Hydro Services techs are in areas with no signal,A23,pilot,5,technical,A23,K12,full
+Q0410,2026-11-09 12:00:00,slack,R03,"can we integrate with sap for saltmarsh? their erp is sap, also they need our soc 2 report",,pilot,6,technical|security,A21,K10|K05,short
+Q0411,2026-11-09 11:53:00,slack,R04,"how long is implementation for highfield paving, they want to go live before spring",,pilot,6,technical,A26,K15,full
+Q0412,2026-11-09 17:31:00,email,R07,"Hi team, looking for a presales walkthrough of the mobile side for MRSB. Thanks",,pilot,6,demo,A13,K13,nickname
+Q0413,2026-11-09 15:47:00,email,R08,"Hi team, can someone run a demo for Dunmore Snow Removal next week? they want to see dispatch? also does it integrate with Samsara. also what's pricing at 120 vehicles. Thanks",,pilot,6,demo|technical|pricing,A40,K13|K09|K01,full
+Q0414,2026-11-09 11:26:00,slack,R08,"quarry road aggregates says they have to buy through a reseller for the rfp, what's our pricing route",,pilot,6,pricing,A27,K19,full
+Q0415,2026-11-09 13:38:00,slack,R09,what's our uptime commitment? coldstream refrigerated ops lead asked,,pilot,6,technical,A35,K16,full
+Q0416,2026-11-09 12:44:00,slack,R12,looking for a presales walkthrough of the mobile side for Granite Peak,,pilot,6,demo,A15,K13,short
+Q0417,2026-11-09 14:17:00,email,R12,"Hi team, need a price match for Thornbury Glass, they have a quote from a competitor about 15% lower. Thanks",,pilot,6,pricing,A31,K02,full
+Q0418,2026-11-09 14:53:00,slack,R13,what's our uptime commitment? Pinecrest Utilities ops lead asked,,pilot,6,technical,A05,K16,full
+Q0419,2026-11-09 15:46:00,slack,R14,"can i get pricing for westvale, about 1700 vehicles on pro",,pilot,6,pricing,A23,K01,short
+Q0420,2026-11-10 08:11:00,slack,R01,"Can I get pricing for Bramble and Co Cleaning, about 40 vehicles on Pro, also does it integrate with Samsara",,pilot,6,pricing|technical,A30,K01|K09,full
+Q0421,2026-11-10 16:26:00,email,R03,"Hi team, i don't have access to the Bluegate record in the CRM. Thanks",,pilot,6,other,A04,,short
+Q0422,2026-11-10 13:50:00,slack,R04,what's list price for 150 vehicles at highfield? they're asking for a quote this week,,pilot,6,pricing,A26,K01,short
+Q0423,2026-11-10 10:38:00,email,R08,"Hi team, need a price match for Quarry Road Aggregates, they have a quote from a competitor about 15% lower. Thanks",,pilot,6,pricing,A27,K02,full
+Q0424,2026-11-10 08:22:00,slack,R09,Aspen Valley is asking for our SOC 2 report before they sign,,pilot,6,security,A08,K05,short
+Q0425,2026-11-10 09:32:00,slack,R09,bump: aspen valley is asking for our soc 2 report before they sign,,pilot,6,repeat:Q0424,A08,K05,short
+Q0426,2026-11-10 08:35:00,email,R09,"Hi team, coldstream Refrigerated is asking for our SOC 2 report before they sign. Thanks",,pilot,6,security,A35,K05,full
+Q0427,2026-11-10 10:37:00,email,R12,"Hi team, can we co-term Granite Peak's add-on contract with their main renewal. Thanks",,pilot,6,deal_desk,A15,K04,short
+Q0428,2026-11-10 08:31:00,slack,R13,can the mobile app work offline? CLT techs are in areas with no signal,,pilot,6,technical,A02,K12,nickname
+Q0429,2026-11-12 11:22:00,slack,R01,how much is the parts inventory add-on per vehicle? lakeshore plumbing co asked,,pilot,6,pricing,A14,K18,full
+Q0430,2026-11-12 15:58:00,slack,R05,Stonebridge asked if we have webhooks for work order events,,pilot,6,technical,A07,K11,short
+Q0431,2026-11-12 08:46:00,email,R05,"Hi team, what's our uptime commitment? Stonebridge Rentals ops lead asked. Thanks",,pilot,6,technical,A07,K16,full
+Q0432,2026-11-12 14:45:00,slack,R08,"quarry road aggregates legal sent redlines on the msa, liability cap and termination clause, one more thing: where is the data hosted",,pilot,6,deal_desk|security,A27,K04|K06,full
+Q0433,2026-11-12 15:54:00,email,R09,"Hi team, where is customer data hosted? Coldstream's IT wants data residency in Canada, also what's pricing at 240 vehicles. and they asked about a POC. Thanks",,pilot,6,security|pricing|demo,A35,K06|K01|K14,short
+Q0434,2026-11-12 09:47:00,slack,R09,does it support Geotab? Brightwell has Geotab trackers on every truck,,pilot,6,technical,A20,K09,short
+Q0435,2026-11-12 15:17:00,email,R10,"Hi team, i don't have access to the Driftwood Movers record in the CRM. Thanks",,pilot,6,other,A10,,full
+Q0436,2026-11-12 08:06:00,slack,R10,does the platform encrypt data at rest? wexford rentals infosec is asking,,pilot,6,security,A39,K08,full
+Q0437,2026-11-12 09:06:00,slack,R11,Silverfin Foods asked if we have webhooks for work order events,,pilot,6,technical,A12,K11,full
+Q0438,2026-11-12 15:30:00,email,R13,"Hi team, cLT wants quarterly billing instead of annual upfront, is that ok. Thanks",,pilot,6,deal_desk,A02,K03,nickname
+Q0439,2026-11-12 11:17:00,email,R13,"Hi team, customer at Pinecrest Utilities wants a non-standard termination for convenience clause in the contract. Thanks",,pilot,6,deal_desk,A05,K04,full
+Q0440,2026-11-13 12:17:00,email,R01,"Hi team, what's our uptime commitment? Lakeshore ops lead asked. Thanks",,pilot,6,technical,A14,K16,short
+Q0441,2026-11-13 11:04:00,slack,R01,looking for a presales walkthrough of the mobile side for Bramble? and their legal team has redlines on the MSA,,pilot,6,demo|deal_desk,A30,K13|K04,short
+Q0442,2026-11-13 11:05:00,email,R02,"Hi team, how much training is included? Redfern Haulage has 6 admins? and their legal team has redlines on the MSA. Thanks",,pilot,6,technical|deal_desk,A03,K20|K04,full
+Q0443,2026-11-13 08:35:00,slack,R06,"can i get pricing for kestrel field services, about 120 vehicles on pro, plus their it asked about api limits",,pilot,6,pricing|technical,A09,K01|K11,full
+Q0444,2026-11-13 08:43:00,slack,R07,"where is customer data hosted? riverbend's it wants data residency in canada, also what's pricing at 60 vehicles",,pilot,6,security|pricing,A25,K06|K01,short
+Q0445,2026-11-13 16:30:00,email,R10,"Hi team, juniper Bay wants quarterly billing instead of annual upfront, is that ok. Thanks",,pilot,6,deal_desk,A24,K03,short
+Q0446,2026-11-13 14:53:00,form,R11,"Silverfin Foods needs SSO with SAML for their admins, security team is checking",A12,pilot,6,security,A12,K08,full
+Q0447,2026-11-13 11:45:00,slack,R12,does the platform encrypt data at rest? granite peak infosec is asking? and how much is the fuel card add-on,,pilot,6,security|pricing,A15,K08|K18,short
+Q0448,2026-11-13 16:38:00,form,R13,Pinecrest asked if we have webhooks for work order events,A05,pilot,6,technical,A05,K11,short
